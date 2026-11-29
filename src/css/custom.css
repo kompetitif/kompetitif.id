@@ -1,6 +1,3 @@
-/* Brand styling is added in phase 4. The site is light mode only. */
-
-/* Background and text colors match the light mode of tanstack.com. */
 :root {
   --ifm-background-color: #fdfdfd;
   --ifm-background-surface-color: #fdfdfd;
@@ -8,7 +5,6 @@
   --ifm-heading-color: #201b15;
   --ifm-navbar-link-color: #201b15;
 
-  /* Neutral primary color. Active items are marked by weight, not hue. */
   --ifm-color-primary: #111111;
   --ifm-color-primary-dark: #0b0b0b;
   --ifm-color-primary-darker: #080808;
@@ -18,10 +14,6 @@
   --ifm-color-primary-lightest: #4a4a4a;
 }
 
-/*
- * Links in content are the same color as text, so underline them.
- * .markdown covers blog posts and docs; .mdx-page covers standalone pages.
- */
 .markdown a:not(.hash-link),
 .mdx-page article a:not(.hash-link) {
   text-decoration: underline;

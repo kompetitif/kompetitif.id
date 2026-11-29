@@ -2,19 +2,12 @@ import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
-const PRODUCTION_URL = 'https://kompetitif.id';
-
-// Set SITE_URL to build for another host (e.g. staging).
-// Such builds ask search engines not to index them.
-const siteUrl = process.env.SITE_URL || PRODUCTION_URL;
-
 const config: Config = {
   title: 'kompetitif.id',
   tagline: 'Komunitas Pemrograman Kompetitif Indonesia',
 
-  url: siteUrl,
+  url: 'https://kompetitif.id',
   baseUrl: '/',
-  noIndex: siteUrl !== PRODUCTION_URL,
 
   future: {
     v4: true,
@@ -38,13 +31,11 @@ const config: Config = {
     [
       'classic',
       {
-        // Product docs are added in phase 3, one plugin instance per product.
         docs: false,
         blog: {
           showReadingTime: true,
           blogSidebarCount: 'ALL',
           blogSidebarTitle: 'Semua tulisan',
-          // RSS is served at /blog/rss.xml.
           feedOptions: {
             type: ['rss', 'atom'],
             xslt: true,
@@ -61,7 +52,6 @@ const config: Config = {
   ],
 
   themeConfig: {
-    // Light mode only.
     colorMode: {
       defaultMode: 'light',
       disableSwitch: true,

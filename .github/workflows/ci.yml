@@ -26,9 +26,6 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run build
-        env:
-          # Only main is deployed, and for now only to staging.
-          SITE_URL: ${{ vars.STAGING_URL }}
 
       - uses: actions/upload-artifact@v4
         with:
@@ -36,18 +33,11 @@ jobs:
           path: build
           include-hidden-files: true
 
-  # Skipped until the STAGING_* variables and secrets used below are set.
-  # STAGING_PATH must be used only by this site: rsync --delete removes other files.
-  deploy-staging:
+  deploy:
     needs: build
-    if: >-
-      github.ref == 'refs/heads/main' &&
-      vars.STAGING_URL != '' &&
-      vars.STAGING_HOST != '' &&
-      vars.STAGING_USER != '' &&
-      vars.STAGING_PATH != ''
+    if: github.ref == 'refs/heads/main' && vars.HOST != ''
     runs-on: ubuntu-24.04
-    concurrency: deploy-staging
+    concurrency: deploy
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -57,10 +47,10 @@ jobs:
       - name: Install SSH key
         uses: shimataro/ssh-key-action@v2
         with:
-          key: ${{ secrets.STAGING_PRIVATE_KEY }}
-          known_hosts: ${{ secrets.STAGING_KNOWN_HOSTS }}
+          key: ${{ secrets.PRIVATE_KEY }}
+          known_hosts: ${{ secrets.KNOWN_HOSTS }}
 
       - name: Rsync
         env:
-          TARGET: ${{ vars.STAGING_USER }}@${{ vars.STAGING_HOST }}:${{ vars.STAGING_PATH }}
-        run: rsync -avzh build/ "$TARGET" --delete
+          HOST: ${{ vars.HOST }}
+        run: rsync -avzh build/ "root@${HOST}:/var/www/html/kompetitif-new" --delete

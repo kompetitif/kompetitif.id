@@ -81,7 +81,7 @@ Docusaurus config needs one docs plugin instance per product, with `lastVersion:
 
 - [x] Docusaurus project, navigation, footer
 - [x] CI build workflow (not yet run on GitHub)
-- [ ] Staging deploy: the job is written, but waits for a server and the `STAGING_*` settings used in `.github/workflows/ci.yml`
+- [ ] Production deploy: the job is written, but waits for the `HOST` variable and the `PRIVATE_KEY` and `KNOWN_HOSTS` secrets. There is no staging environment. Until cutover, nginx keeps serving WordPress, so the web root `/var/www/html/kompetitif-new` must not be the WordPress directory.
 
 Placeholders to replace later: the post in `blog/` (phase 2), the Liga, Kontes and Tentang Kami pages (phase 2), and the home page (phase 4). Product pages and the navbar Produk menu are left out until phase 3, to keep the scaffold minimal.
 
@@ -144,4 +144,4 @@ Placeholders to replace later: the post in `blog/` (phase 2), the Liga, Kontes a
 | Is everyone who writes posts comfortable with Markdown and PRs? | Yes. Otherwise add a Git-based CMS. |
 | What language should the interface be? | Indonesian, with docs text staying in English. Docs pages would then have Indonesian buttons and labels. |
 | Where does the Liga points data come from? | Edited by hand in JSON. If it comes from a spreadsheet, a script could generate it. |
-| Which server hosts the new site? | Needed before the staging deploy in phase 1. |
+| Which server hosts the new site? | Needed before the first deploy. |
