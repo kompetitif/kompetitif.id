@@ -1,0 +1,66 @@
+name: ci
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+        env:
+          # Only main is deployed, and for now only to staging.
+          SITE_URL: ${{ vars.STAGING_URL }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: build
+          include-hidden-files: true
+
+  # Skipped until the STAGING_* variables and secrets used below are set.
+  # STAGING_PATH must be used only by this site: rsync --delete removes other files.
+  deploy-staging:
+    needs: build
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      vars.STAGING_URL != '' &&
+      vars.STAGING_HOST != '' &&
+      vars.STAGING_USER != '' &&
+      vars.STAGING_PATH != ''
+    runs-on: ubuntu-24.04
+    concurrency: deploy-staging
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: build
+
+      - name: Install SSH key
+        uses: shimataro/ssh-key-action@v2
+        with:
+          key: ${{ secrets.STAGING_PRIVATE_KEY }}
+          known_hosts: ${{ secrets.STAGING_KNOWN_HOSTS }}
+
+      - name: Rsync
+        env:
+          TARGET: ${{ vars.STAGING_USER }}@${{ vars.STAGING_HOST }}:${{ vars.STAGING_PATH }}
+        run: rsync -avzh build/ "$TARGET" --delete

@@ -1,0 +1,51 @@
+/* Brand styling is added in phase 4. The site is light mode only. */
+
+/* Background and text colors match the light mode of tanstack.com. */
+:root {
+  --ifm-background-color: #fdfdfd;
+  --ifm-background-surface-color: #fdfdfd;
+  --ifm-font-color-base: #201b15;
+  --ifm-heading-color: #201b15;
+  --ifm-navbar-link-color: #201b15;
+
+  /* Neutral primary color. Active items are marked by weight, not hue. */
+  --ifm-color-primary: #111111;
+  --ifm-color-primary-dark: #0b0b0b;
+  --ifm-color-primary-darker: #080808;
+  --ifm-color-primary-darkest: #000000;
+  --ifm-color-primary-light: #2b2b2b;
+  --ifm-color-primary-lighter: #333333;
+  --ifm-color-primary-lightest: #4a4a4a;
+}
+
+/*
+ * Links in content are the same color as text, so underline them.
+ * .markdown covers blog posts and docs; .mdx-page covers standalone pages.
+ */
+.markdown a:not(.hash-link),
+.mdx-page article a:not(.hash-link) {
+  text-decoration: underline;
+}
+
+.navbar__link {
+  border-radius: var(--ifm-global-radius);
+}
+
+.navbar__items .navbar__link:hover {
+  background-color: var(--ifm-color-emphasis-100);
+}
+
+.navbar__link--active,
+.dropdown__link--active,
+.menu__link--active,
+.table-of-contents__link--active,
+[class*='sidebarItemLinkActive'] {
+  font-weight: var(--ifm-font-weight-bold);
+}
+
+.footer {
+  --ifm-footer-background-color: #ffffff;
+  --ifm-footer-color: #201b15;
+  --ifm-footer-title-color: #201b15;
+  --ifm-footer-link-color: #201b15;
+}
