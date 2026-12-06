@@ -5,6 +5,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 const config: Config = {
   title: 'kompetitif.id',
   tagline: 'Komunitas Pemrograman Kompetitif Indonesia',
+  favicon: 'img/favicon.svg',
 
   url: 'https://kompetitif.id',
   baseUrl: '/',
@@ -59,6 +60,10 @@ const config: Config = {
     },
     navbar: {
       title: 'kompetitif.id',
+      logo: {
+        alt: 'kompetitif.id',
+        src: 'img/logo.svg',
+      },
       items: [
         {to: '/blog', label: 'Blog', position: 'left'},
         {to: '/liga', label: 'Liga', position: 'left'},
