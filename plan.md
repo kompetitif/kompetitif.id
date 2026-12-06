@@ -83,15 +83,15 @@ Docusaurus config needs one docs plugin instance per product, with `lastVersion:
 - [x] CI build workflow (not yet run on GitHub)
 - [ ] Production deploy: the job is written, but waits for the `HOST` variable and the `PRIVATE_KEY` and `KNOWN_HOSTS` secrets. There is no staging environment. Until cutover, nginx keeps serving WordPress, so the web root `/var/www/html/kompetitif-new` must not be the WordPress directory.
 
-Placeholders to replace later: the post in `blog/` (phase 2), the Liga, Kontes and Tentang Kami pages (phase 2), and the home page (phase 4). Product pages and the navbar Produk menu are left out until phase 3, to keep the scaffold minimal.
+Placeholder to replace later: the home page (phase 4). Product pages and the navbar Produk menu are left out until phase 3, to keep the scaffold minimal.
 
 ### 2. Blog and pages
 
-- [ ] Convert the 5 posts and 3 pages to Markdown/MDX
-- [ ] Map WordPress categories (Musim #1, Musim #2) to blog tags
-- [ ] Rebuild the Musim #2 points table as a React component that reads a JSON file (today it is an inline script with embedded data, with tabs and a filter)
-- [ ] Convert the Musim #1 final results table
-- [ ] Drop the WordPress comments
+- [x] Convert the 5 posts and 3 pages to Markdown/MDX
+- [x] Map WordPress categories (Musim #1, Musim #2) to blog tags
+- [x] Rebuild the Musim #2 points table as a React component that reads a JSON file (today it is an inline script with embedded data, with tabs and a filter)
+- [x] Convert the Musim #1 final results table
+- [x] Drop the WordPress comments
 
 ### 3. Docs
 

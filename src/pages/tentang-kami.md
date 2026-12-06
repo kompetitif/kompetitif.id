@@ -4,4 +4,4 @@ title: Tentang Kami
 
 # Tentang Kami
 
-Halaman ini sedang disiapkan.
+Hubungi kami pada **info [at] toki [dot] id**.
