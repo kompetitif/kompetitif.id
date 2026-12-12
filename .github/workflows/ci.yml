@@ -53,4 +53,4 @@ jobs:
       - name: Rsync
         env:
           HOST: ${{ vars.HOST }}
-        run: rsync -avzh build/ "root@${HOST}:/var/www/html/kompetitif-new" --delete
+        run: rsync -avzh build/ "root@${HOST}:/var/www/html/kompetitif" --delete
