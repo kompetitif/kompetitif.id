@@ -28,6 +28,8 @@ const config: Config = {
     locales: ['id'],
   },
 
+  plugins: ['./src/plugins/homepage.ts'],
+
   presets: [
     [
       'classic',
@@ -81,6 +83,13 @@ const config: Config = {
             {label: 'Liga Kompetitif Indonesia', to: '/liga'},
             {label: 'Kontes', to: '/kontes'},
             {label: 'Tentang Kami', to: '/tentang-kami'},
+          ],
+        },
+        {
+          title: 'Komunitas',
+          items: [
+            {label: 'GitHub', href: 'https://github.com/kompetitif'},
+            {label: 'Ikatan Alumni TOKI', href: 'https://alumni.toki.id/'},
           ],
         },
       ],

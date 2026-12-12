@@ -1,0 +1,173 @@
+.red {
+  color: var(--site-red);
+}
+
+/* Hero */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1rem, 2vw, 2rem) clamp(1.25rem, 3.5vw, 3.5rem)
+    clamp(1.5rem, 3vw, 3rem);
+  background: linear-gradient(
+    180deg,
+    #9ec5fd 0%,
+    #bdd8fe 35%,
+    #dfecff 68%,
+    #f5f9ff 100%
+  );
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 1480px;
+  margin: 0 auto;
+}
+
+.heroContent {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 25rem);
+  gap: 2rem 3rem;
+  align-items: end;
+  justify-content: space-between;
+  margin-top: clamp(-3.5rem, -2vw, 0rem);
+}
+
+.heroTitle {
+  margin: 0;
+  font-family: 'JetBrains Mono Variable', var(--ifm-font-family-monospace);
+  font-size: clamp(1.9rem, 4.5vw, 4.3rem);
+  letter-spacing: -0.06em;
+  line-height: 1.06;
+  word-spacing: -0.15em;
+}
+
+.heroAside p {
+  margin-bottom: 1.25rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+/* Posts */
+
+.sectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 3rem;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 2.5rem;
+}
+
+.sectionHeader > * {
+  margin: 0;
+}
+
+.sectionHeader p {
+  font-size: 1.1rem;
+}
+
+.posts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.post {
+  position: relative;
+}
+
+.cover {
+  position: relative;
+  display: flex;
+  align-items: end;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 1.25rem;
+  padding: 1.25rem;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #a9cbfd, #eaf2ff);
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.coverMap {
+  position: absolute;
+  inset: 0;
+  background-position: 0% 0%;
+  background-size: 420% auto;
+  opacity: 0.6;
+  mask-image: linear-gradient(#000 45%, transparent 80%);
+  transition: transform 0.4s ease;
+}
+
+.post:nth-child(2) .coverMap {
+  background-position: 42% 20%;
+}
+
+.post:nth-child(3) .coverMap {
+  background-position: 100% 60%;
+}
+
+.post:hover .coverMap {
+  transform: scale(1.06);
+}
+
+.cover span:not(.coverMap) {
+  position: relative;
+}
+
+/* Makes the whole card clickable. */
+.post h3 a::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: '';
+}
+
+.post h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.post p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.post footer {
+  color: var(--site-muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 996px) {
+  .heroContent {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 2.5rem;
+  }
+
+  .heroAside {
+    max-width: 34rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .posts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coverMap {
+    transition: none;
+  }
+}

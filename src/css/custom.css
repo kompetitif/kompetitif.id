@@ -1,9 +1,22 @@
+@import '@fontsource-variable/plus-jakarta-sans/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+
 :root {
+  --site-ink: #201b15;
+  --site-muted: #6b635a;
+  --site-red: #d6201a;
+  --site-radius: 16px;
+
+  --ifm-font-family-base:
+    'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+  --ifm-heading-font-weight: 800;
+
   --ifm-background-color: #fdfdfd;
   --ifm-background-surface-color: #fdfdfd;
-  --ifm-font-color-base: #201b15;
-  --ifm-heading-color: #201b15;
-  --ifm-navbar-link-color: #201b15;
+  --ifm-font-color-base: var(--site-ink);
+  --ifm-heading-color: var(--site-ink);
+  --ifm-navbar-link-color: var(--site-ink);
 
   --ifm-color-primary: #111111;
   --ifm-color-primary-dark: #0b0b0b;
@@ -37,7 +50,64 @@
 
 .footer {
   --ifm-footer-background-color: #ffffff;
-  --ifm-footer-color: #201b15;
-  --ifm-footer-title-color: #201b15;
-  --ifm-footer-link-color: #201b15;
+  --ifm-footer-color: var(--site-ink);
+  --ifm-footer-title-color: var(--site-ink);
+  --ifm-footer-link-color: var(--site-ink);
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.015em;
+}
+
+.navbar {
+  box-shadow: none;
+}
+
+/* Homepage building blocks */
+
+.panel {
+  margin: 0 12px;
+  overflow: hidden;
+  border-radius: var(--site-radius);
+}
+
+.section {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.section-title {
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  word-spacing: 0.04em;
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+}
+
+.arrow-link {
+  color: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.arrow-link::after {
+  display: inline-block;
+  margin-left: 0.35em;
+  content: '→';
+  transition: transform 0.2s ease;
+}
+
+.arrow-link:hover::after,
+a:hover > .arrow-link::after {
+  transform: translateX(3px);
 }
