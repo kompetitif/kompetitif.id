@@ -2,6 +2,7 @@
 slug: liga-kompetitif-indonesia-musim-2
 title: 'Liga Kompetitif Indonesia Musim #2'
 date: 2026-10-22T11:53:12Z
+authors: [prabowo]
 tags: [musim-2]
 ---
 

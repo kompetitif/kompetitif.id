@@ -2,6 +2,7 @@
 slug: final-liga-kompetitif-indonesia-musim-1
 title: 'Final Liga Kompetitif Indonesia Musim #1'
 date: 2026-01-12T15:33:34Z
+authors: [prabowo]
 tags: [musim-1]
 ---
 

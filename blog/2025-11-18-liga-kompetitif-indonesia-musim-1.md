@@ -2,6 +2,7 @@
 slug: liga-kompetitif-indonesia-musim-1
 title: 'Liga Kompetitif Indonesia Musim #1'
 date: 2025-11-18T02:24:27Z
+authors: [fushar]
 tags: [musim-1]
 ---
 
