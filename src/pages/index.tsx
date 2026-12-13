@@ -1,4 +1,4 @@
-import type {ReactNode} from 'react';
+import type {CSSProperties, ReactNode} from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -14,8 +14,79 @@ const dateFormat = new Intl.DateTimeFormat('id-ID', {
   timeZone: 'Asia/Jakarta',
 });
 
-function Red({children}: {children: ReactNode}) {
-  return <span className={styles.red}>{children}</span>;
+// Letters that stay on screen: they start out as "KomPetitif.Id" and then move to
+// their place in the full name.
+function Kept({
+  from,
+  red,
+  children,
+}: {
+  from: string;
+  red?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <span className={clsx(styles.kept, from, red && styles.red)}>
+      {children}
+    </span>
+  );
+}
+
+// Letters that are typed in on the way, next to the letters they move along with.
+function Typed({
+  from,
+  leftward,
+  children,
+}: {
+  from: string;
+  leftward?: boolean;
+  children: string;
+}) {
+  return (
+    <span
+      className={clsx(styles.typed, from, leftward && styles.leftward)}
+      style={{'--letters': children.length} as CSSProperties}>
+      {children}
+    </span>
+  );
+}
+
+function Title() {
+  return (
+    <Heading
+      as="h1"
+      className={styles.heroTitle}
+      aria-label="Komunitas Pemrograman Kompetitif Indonesia">
+      <span className={styles.line}>
+        <Kept from={styles.fromKom} red>
+          Kom
+        </Kept>
+        <Typed from={styles.fromKom}>unitas</Typed>
+      </span>{' '}
+      <span className={styles.line}>
+        <span className={styles.word}>
+          <Kept from={styles.fromPe} red>
+            Pe
+          </Kept>
+          <Typed from={styles.fromPe}>mrograman</Typed>
+        </span>{' '}
+        <span className={styles.word}>
+          <Typed from={styles.fromTitif} leftward>
+            Kompe
+          </Typed>
+          <Kept from={styles.fromTitif} red>
+            titif
+          </Kept>
+        </span>
+      </span>{' '}
+      <span className={styles.line}>
+        <Kept from={styles.fromI}>I</Kept>
+        <Typed from={styles.fromI}>n</Typed>
+        <Kept from={styles.fromD}>d</Kept>
+        <Typed from={styles.fromD}>onesia</Typed>
+      </span>
+    </Heading>
+  );
 }
 
 function Hero() {
@@ -29,13 +100,7 @@ function Hero() {
         alt="Peta Indonesia yang tersusun dari keyboard, mouse, dan kabel, dengan 38 tombol merah sebagai ibu kota provinsi"
       />
       <div className={styles.heroContent}>
-        <Heading as="h1" className={styles.heroTitle}>
-          <Red>Kom</Red>unitas
-          <br />
-          <Red>Pe</Red>mrograman Kompe<Red>titif</Red>
-          <br />
-          Indonesia
-        </Heading>
+        <Title />
         <div className={styles.heroAside}>
           <p>
             Memajukan pemrograman kompetitif di Indonesia lewat liga dan

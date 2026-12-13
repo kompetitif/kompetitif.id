@@ -45,6 +45,119 @@
   word-spacing: -0.15em;
 }
 
+/*
+ * Title animation: "KomPetitif.Id", on the second row, expands into the full
+ * name. The font is monospaced, so the starting offsets are plain arithmetic:
+ * a letter is 0.54em wide (0.6em minus letter-spacing) and a row is 1.06em high.
+ */
+
+.heroTitle {
+  --letter: 0.54em;
+  --row: 1.06em;
+  --hold: 0.4s;
+  --move: 1s;
+  --ease: cubic-bezier(0.5, 0, 0.15, 1.12);
+  --untyped: inset(-0.2em 100% -0.2em 0);
+  --done: inset(-0.2em 0 -0.2em 0);
+}
+
+.line {
+  display: block;
+  white-space: nowrap;
+}
+
+.kept,
+.typed {
+  display: inline-block;
+}
+
+.kept {
+  animation: move var(--move) var(--ease) var(--hold) backwards;
+}
+
+.typed {
+  animation:
+    move var(--move) var(--ease) var(--hold) backwards,
+    type calc(0.6 * var(--move)) steps(var(--letters))
+      calc(var(--hold) + 0.2 * var(--move)) backwards;
+}
+
+/* The extra 0.04em hides the edge of the next letter, as letters overlap a bit. */
+.leftward {
+  --untyped: inset(-0.2em 0 -0.2em calc(100% + 0.04em));
+  --done: inset(-0.2em 0 -0.2em 0.04em);
+}
+
+.fromKom {
+  --from: 0, var(--row);
+}
+
+.fromPe {
+  --from: calc(3 * var(--letter)), 0;
+}
+
+.fromTitif {
+  --from: calc(-12 * var(--letter) + 0.15em), 0;
+}
+
+.fromI {
+  --from: calc(11 * var(--letter)), calc(-1 * var(--row));
+}
+
+.fromD {
+  --from: calc(10 * var(--letter)), calc(-1 * var(--row));
+}
+
+/* The dot in ".Id" only exists at the start. */
+.kept.fromI::before {
+  position: absolute;
+  right: 100%;
+  opacity: 0;
+  content: '.';
+  animation: vanish 0.25s var(--hold) backwards;
+}
+
+@keyframes move {
+  from {
+    transform: translate(var(--from));
+  }
+}
+
+@keyframes vanish {
+  from {
+    opacity: 1;
+  }
+}
+
+@keyframes type {
+  from {
+    clip-path: var(--untyped);
+  }
+
+  to {
+    clip-path: var(--done);
+  }
+}
+
+/* "Pemrograman Kompetitif" does not fit on one row (420px). */
+@media (max-width: 26.25em) {
+  .word {
+    display: block;
+  }
+
+  .fromTitif {
+    --from: 0, calc(-1 * var(--row));
+  }
+
+  .fromI {
+    --from: calc(11 * var(--letter)), calc(-2 * var(--row));
+  }
+
+  .fromD {
+    --from: calc(10 * var(--letter)), calc(-2 * var(--row));
+  }
+}
+
 .heroAside p {
   margin-bottom: 1.25rem;
   font-size: 1.1rem;
@@ -167,6 +280,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .kept,
+  .typed,
+  .kept.fromI::before {
+    animation: none;
+  }
+
   .coverMap {
     transition: none;
   }
