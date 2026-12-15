@@ -8,7 +8,8 @@
     "serve": "docusaurus serve",
     "clear": "docusaurus clear",
     "typecheck": "tsc",
-    "generate-archipelago": "node scripts/generate-archipelago.mjs"
+    "generate-archipelago": "node scripts/generate-archipelago.mjs",
+    "generate-liga-cover": "node scripts/generate-liga-cover.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",

@@ -68,8 +68,21 @@ const config: Config = {
       },
       items: [
         {to: '/blog', label: 'Blog', position: 'left'},
-        {to: '/liga', label: 'Liga', position: 'left'},
-        {to: '/kontes', label: 'Kontes', position: 'left'},
+        {
+          type: 'dropdown',
+          to: '/liga',
+          label: 'Liga',
+          position: 'left',
+          items: [
+            {
+              to: '/liga',
+              label: 'Liga Kompetitif Indonesia',
+              activeBaseRegex: '^/liga/?$',
+            },
+            {to: '/liga/musim-2', label: 'Musim #2'},
+            {to: '/liga/musim-1', label: 'Musim #1'},
+          ],
+        },
         {to: '/tentang-kami', label: 'Tentang Kami', position: 'right'},
       ],
     },
@@ -81,7 +94,6 @@ const config: Config = {
           items: [
             {label: 'Blog', to: '/blog'},
             {label: 'Liga Kompetitif Indonesia', to: '/liga'},
-            {label: 'Kontes', to: '/kontes'},
             {label: 'Tentang Kami', to: '/tentang-kami'},
           ],
         },

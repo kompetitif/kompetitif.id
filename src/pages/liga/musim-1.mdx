@@ -1,0 +1,43 @@
+---
+title: 'Liga Kompetitif Indonesia Musim #1'
+description: 'Juara, hasil final, klasemen, dan daftar kontes Liga Kompetitif Indonesia Musim #1.'
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import ContestTimeline from '@site/src/components/ContestTimeline';
+import LeagueWinners from '@site/src/components/LeagueWinners';
+import Scoreboard from '@site/src/components/Scoreboard';
+import contests from '@site/src/data/musim-1/contests';
+import scoreboard from '@site/src/data/musim-1/scoreboard.json';
+import Standings from '@site/src/data/musim-1/standings.mdx';
+
+# Liga Kompetitif Indonesia Musim #1
+
+Musim pertama [Liga Kompetitif Indonesia](/liga) berlangsung pada tahun 2025, dan ditutup dengan final _onsite_ di Fasilkom UI Depok pada **6–7 Februari 2026**. Selamat kepada para juara!
+
+<Tabs queryString="tab">
+<TabItem value="final" label="Final" default>
+
+<LeagueWinners data={scoreboard} />
+
+Berikut hasil lengkap final. Kontesnya dapat dilihat di [TLX](https://tlx.toki.id/contests/liga-kompetitif-1-final).
+
+<Scoreboard data={scoreboard} />
+
+</TabItem>
+<TabItem value="klasemen" label="Klasemen">
+
+Total poin peserta dari semua kontes liga. Peserta dengan poin teratas diundang ke final.
+
+<Standings />
+
+</TabItem>
+<TabItem value="kontes" label="Kontes">
+
+Tanggal mengacu pada kontes _mirror_ di TLX.
+
+<ContestTimeline contests={contests} />
+
+</TabItem>
+</Tabs>

@@ -6,7 +6,7 @@ authors: [prabowo]
 tags: [musim-2]
 ---
 
-Ikatan Alumni TOKI berinisiatif mengadakan liga pemrograman kompetitif di Indonesia. Kompetisi ini bersistem "liga", menggunakan [kontes-kontes pemrograman kompetitif terkurasi](/kontes) yang diadakan oleh berbagai pihak di Indonesia.
+Ikatan Alumni TOKI berinisiatif mengadakan liga pemrograman kompetitif di Indonesia. Kompetisi ini bersistem "liga", menggunakan [kontes-kontes pemrograman kompetitif terkurasi](/liga#kontes-yang-masuk-liga) yang diadakan oleh berbagai pihak di Indonesia.
 
 {/* truncate */}
 
@@ -43,8 +43,8 @@ Juli 2026 – akhir tahun
   - INC Mirror
   - ICPC
   - ICPC Mirror
-- **TROC 45**
+- **TROC 44**
 
 ## Perolehan Poin Sementara
 
-[Perolehan Poin Liga Kompetitif Indonesia Musim #2](/blog/perolehan-poin-liga-kompetitif-indonesia-musim-2)
+[Klasemen Liga Kompetitif Indonesia Musim #2](/liga/musim-2?tab=klasemen)

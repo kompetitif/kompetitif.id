@@ -1,0 +1,32 @@
+---
+title: 'Liga Kompetitif Indonesia Musim #2'
+description: 'Daftar kontes dan klasemen sementara Liga Kompetitif Indonesia Musim #2.'
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import ContestTimeline from '@site/src/components/ContestTimeline';
+import LeagueStandings from '@site/src/components/LeagueStandings';
+import contests from '@site/src/data/musim-2/contests';
+import standings from '@site/src/data/musim-2/standings.json';
+
+# Liga Kompetitif Indonesia Musim #2
+
+Musim ini berlangsung dari **Juli 2026 sampai akhir tahun**. Ikuti kontes-kontesnya, kumpulkan poin, dan rebut tempat di final _onsite_. Baru mengenal liga ini? Baca [cara kerja liga](/liga).
+
+<Tabs queryString="tab">
+<TabItem value="kontes" label="Kontes" default>
+
+Daftar kontes masih tentatif dan dapat bertambah selama musim berjalan. Tanggal mengacu pada kontes _mirror_ di TLX.
+
+<ContestTimeline contests={contests} />
+
+</TabItem>
+<TabItem value="klasemen" label="Klasemen">
+
+_Terakhir diperbarui: 22 Oktober 2026._
+
+<LeagueStandings sheets={standings} />
+
+</TabItem>
+</Tabs>

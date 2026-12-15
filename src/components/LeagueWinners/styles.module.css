@@ -1,0 +1,47 @@
+.winners {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* Three winners on the first row, the others on the second. */
+.winners li {
+  display: flex;
+  flex-direction: column;
+  grid-column: span 2;
+  margin: 0;
+  padding: 1.25rem;
+  border-radius: var(--site-radius);
+  background: linear-gradient(180deg, #dfecff, #f5f9ff);
+}
+
+.winners li:nth-child(n + 4) {
+  grid-column: span 3;
+}
+
+.rank {
+  color: var(--site-red);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.winners strong {
+  margin-bottom: 0.25rem;
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+.details {
+  color: var(--site-muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .winners li:nth-child(n) {
+    grid-column: 1 / -1;
+  }
+}

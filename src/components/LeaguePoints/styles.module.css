@@ -1,0 +1,32 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: var(--ifm-leading);
+}
+
+.cell {
+  padding: 0.5rem 0.25rem;
+  border-radius: 8px;
+  background: var(--ifm-color-emphasis-100);
+  text-align: center;
+}
+
+.cell dt {
+  color: var(--site-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.cell dd {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

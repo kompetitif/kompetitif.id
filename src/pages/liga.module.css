@@ -1,0 +1,99 @@
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  margin: 0;
+  padding: 1.25rem;
+  border-radius: var(--site-radius);
+  background: linear-gradient(180deg, #dfecff, #f5f9ff);
+  counter-increment: step;
+}
+
+.steps li::before {
+  display: block;
+  color: var(--site-red);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.2;
+  content: counter(step);
+}
+
+.steps p {
+  margin: 0;
+}
+
+.steps strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 1.1rem;
+}
+
+.seasons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.seasons li {
+  position: relative;
+  margin: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--site-radius);
+}
+
+.seasons li:hover {
+  border-color: var(--ifm-color-emphasis-600);
+}
+
+.seasons p {
+  margin: 0;
+}
+
+.seasons a {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* Makes the whole card clickable. */
+.seasons a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.rules {
+  margin-bottom: 2rem;
+}
+
+.rules details {
+  --docusaurus-details-decoration-color: var(--ifm-color-emphasis-600);
+
+  margin-bottom: 0.5rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  background: none;
+  box-shadow: none;
+  color: inherit;
+}
+
+.rules summary {
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .steps,
+  .seasons {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

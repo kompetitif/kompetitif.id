@@ -1,0 +1,126 @@
+---
+title: Liga Kompetitif Indonesia
+description: Apa itu Liga Kompetitif Indonesia, kontes apa saja yang bisa menjadi bagiannya, dan bagaimana poin dihitung.
+image: /img/liga.png
+---
+
+import Link from '@docusaurus/Link';
+import LeaguePoints from '@site/src/components/LeaguePoints';
+import styles from './liga.module.css';
+
+# Liga Kompetitif Indonesia
+
+<img className="page-cover" src="/img/liga.svg" width={1200} height={630} alt="" />
+
+<strong>Liga Kompetitif Indonesia</strong> adalah rangkaian kontes pemrograman di Indonesia dalam suatu musim, yang dikurasi oleh Ikatan Alumni TOKI. Liga ini diadakan untuk memeriahkan pemrograman kompetitif di Indonesia, dan menyeleksi finalis yang bertanding _onsite_ di akhir musim.
+
+## Alur liga
+
+<ol className={styles.steps}>
+  <li>
+    <strong>Ikuti kontes</strong>
+    Ikuti kontes-kontes liga, baik versi _onsite_ maupun _mirror_ di TLX.
+  </li>
+  <li>
+    <strong>Kumpulkan poin</strong>
+    Dapatkan poin sesuai peringkat Anda di setiap kontes.
+  </li>
+  <li>
+    <strong>Lolos ke final</strong>
+    Peserta dengan total poin teratas diundang ke final _onsite_.
+  </li>
+</ol>
+
+## Musim
+
+<ul className={styles.seasons}>
+  <li>
+    <Link to="/liga/musim-2">Musim #2</Link>
+    Sedang berlangsung, Juli 2026 sampai akhir tahun. Lihat daftar kontes dan klasemen sementara.
+  </li>
+  <li>
+    <Link to="/liga/musim-1">Musim #1</Link>
+    Selesai, dengan final pada 6–7 Februari 2026. Lihat para juara dan hasil lengkapnya.
+  </li>
+</ul>
+
+## Siapa yang bisa ikut
+
+Liga ini **terbuka** untuk seluruh penduduk Indonesia: siswa, mahasiswa, profesional, dan siapa pun.
+
+## Kontes yang masuk liga
+
+Kontes yang termasuk liga dikurasi oleh Ikatan Alumni TOKI. Sebuah kontes bisa menjadi bagian dari liga apabila:
+
+- soal-soalnya orisinil dan berkualitas;
+- kasus ujinya dibuat menggunakan [TCFrame](https://tcframe.toki.id/);
+- kontes _mirror_-nya diadakan di [TLX](https://tlx.toki.id/contests) dan terbuka untuk umum;
+- soal-soalnya diarsipkan di [TLX](https://tlx.toki.id/problems).
+
+Ingin kontes Anda menjadi bagian dari liga? [Hubungi kami](/tentang-kami).
+
+## Poin
+
+Setiap kontes memberikan poin kepada 20 peringkat teratas:
+
+<LeaguePoints />
+
+Total poin Anda adalah jumlah poin dari semua kontes liga.
+
+### Aturan khusus
+
+<div className={styles.rules}>
+
+<details>
+<summary>Kontes _onsite_ dan _mirror_</summary>
+
+Kontes _onsite_ dan _mirror_ dianggap sebagai kontes yang terpisah.
+
+</details>
+
+<details>
+<summary>Kontes beberapa hari</summary>
+
+Setiap hari dihitung sebagai satu kontes yang terpisah, misalnya pada OSN.
+
+</details>
+
+<details>
+<summary>Kontes tim</summary>
+
+Setiap anggota tim menerima poin yang sama sesuai peringkat timnya. Partisipasi tim hanya berlaku untuk kontes _onsite_, tidak untuk _mirror_.
+
+</details>
+
+<details>
+<summary>Kontes dengan divisi</summary>
+
+Apabila problemset setiap divisi berbeda (misalnya TROC), hanya divisi 1 yang dihitung.
+
+Apabila problemset-nya sama (misalnya _mirror_ dengan rated Div. 2 dan unrated Div. 1), scoreboard semua divisi digabung.
+
+</details>
+
+<details>
+<summary>Peringkat seri</summary>
+
+Peserta yang seri mendapatkan rata-rata poin dari peringkat yang mereka tempati. Sebagai contoh, tiga orang yang seri di peringkat dua masing-masing mendapatkan (80 + 60 + 50) / 3 poin.
+
+</details>
+
+<details>
+<summary>Komite kontes</summary>
+
+Peserta yang tidak bisa mengikuti sebagian kontes karena menjadi komite mendapatkan penyesuaian poin. Apabila Anda menjadi komite di A dari total B kontes dan memperoleh S poin dari kontes sisanya, total poin Anda menjadi S × B / (B – A).
+
+</details>
+
+</div>
+
+## Final
+
+Setelah masa pengumpulan poin berakhir, sejumlah peserta dengan total poin teratas diundang ke final. Final hanya diadakan secara **_onsite_**. Apabila seorang finalis tidak bisa hadir, peserta di peringkat berikutnya akan diundang.
+
+---
+
+_Aturan liga dapat berubah sewaktu-waktu tanpa pemberitahuan terlebih dahulu._
