@@ -7,7 +7,7 @@
 
 .cell {
   padding: 0.5rem 0.25rem;
-  border-radius: 8px;
+  border-radius: var(--ifm-global-radius);
   background: var(--ifm-color-emphasis-100);
   text-align: center;
 }

@@ -11,7 +11,7 @@
   aspect-ratio: 16 / 9;
   margin-bottom: 1.25rem;
   padding: 1.25rem;
-  border-radius: 12px;
+  border-radius: var(--site-radius);
   background: linear-gradient(180deg, #a9cbfd, #eaf2ff);
   font-size: 1.75rem;
   font-weight: 800;

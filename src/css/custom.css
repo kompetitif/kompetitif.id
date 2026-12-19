@@ -6,7 +6,8 @@
   --site-muted: #6b635a;
   --site-border: #51473d;
   --site-red: #d6201a;
-  --site-radius: 16px;
+  --site-radius: 6px;
+  --ifm-global-radius: 4px;
 
   --ifm-font-family-base:
     'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto,
