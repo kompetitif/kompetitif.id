@@ -4,6 +4,7 @@
 :root {
   --site-ink: #201b15;
   --site-muted: #6b635a;
+  --site-border: #51473d;
   --site-red: #d6201a;
   --site-radius: 16px;
 
@@ -74,7 +75,7 @@ h3 {
 /* A 1200 x 630 image below the title of a page. The top and bottom are cropped,
    to keep it short. */
 .page-cover {
-  border: 2px solid var(--site-muted);
+  border: 2px solid var(--site-border);
   display: block;
   width: 100%;
   height: auto;
