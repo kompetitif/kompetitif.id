@@ -124,6 +124,12 @@ h3 {
 
 .navbar {
   box-shadow: none;
+  transition: box-shadow 0.2s ease;
+}
+
+/* A border that does not take up space. Set by src/client/scrolled.ts. */
+[data-scrolled] .navbar {
+  box-shadow: 0 1px 0 var(--ifm-color-emphasis-300);
 }
 
 /* Homepage building blocks */

@@ -29,6 +29,7 @@ const config: Config = {
   },
 
   plugins: ['./src/plugins/homepage.ts'],
+  clientModules: ['./src/client/scrolled.ts'],
 
   presets: [
     [
