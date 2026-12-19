@@ -31,7 +31,7 @@ const contests: Contest[] = [
     date: '13 Oktober 2025',
     fullName: 'TLX Regular Open Contest',
     organizer: 'Ikatan Alumni TOKI',
-    parts: [{label: 'Divisi 1', slug: 'troc-42'}],
+    parts: [{label: 'TROC', slug: 'troc-42'}],
   },
   {
     name: 'INC 2025',

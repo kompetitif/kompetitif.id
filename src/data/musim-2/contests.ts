@@ -68,7 +68,7 @@ const contests: Contest[] = [
     date: '9 November 2026',
     fullName: 'TLX Regular Open Contest',
     organizer: 'Ikatan Alumni TOKI',
-    parts: [{label: 'Divisi 1', slug: 'troc-44'}],
+    parts: [{label: 'TROC', slug: 'troc-44'}],
     status: 'held',
   },
   {

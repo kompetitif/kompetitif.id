@@ -15,12 +15,6 @@ export type Contest = {
   status?: 'scored' | 'held' | 'upcoming';
 };
 
-const STATUS_LABELS: Record<NonNullable<Contest['status']>, string> = {
-  scored: 'Poin sudah masuk',
-  held: 'Menunggu poin',
-  upcoming: 'Akan datang',
-};
-
 // Keeps each date of a range on one line, so that only the dash can break.
 function formatDate(date: string): string {
   return date
@@ -39,16 +33,9 @@ export default function ContestTimeline({contests}: {contests: Contest[]}) {
           className={clsx(styles.item, styles[contest.status ?? 'scored'])}>
           <div className={styles.date}>{contest.date ? formatDate(contest.date) : 'Tanggal menyusul'}</div>
           <div className={styles.content}>
-            <div className={styles.header}>
-              <Heading as="h2" className={styles.name}>
-                {contest.name}
-              </Heading>
-              {contest.status && (
-                <span className={styles.status}>
-                  {STATUS_LABELS[contest.status]}
-                </span>
-              )}
-            </div>
+            <Heading as="h2" className={styles.name}>
+              {contest.name}
+            </Heading>
             <p className={styles.description}>
               <em>{contest.fullName}</em>, diselenggarakan oleh{' '}
               {contest.organizer}.
