@@ -34,7 +34,7 @@
    it needs its own. */
 html,
 .navbar {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='1000'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011' numOctaves='6' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .45 0 0 0 0 .5 .12 0 0 0 -.039'/%3E%3C/filter%3E%3Crect width='1000' height='1000' filter='url(%23a)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='1000'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011' numOctaves='6' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .45 0 0 0 0 .5 .11 0 0 0 -.036'/%3E%3C/filter%3E%3Crect width='1000' height='1000' filter='url(%23a)'/%3E%3C/svg%3E");
   background-size: 1000px 1000px;
 }
 
@@ -61,10 +61,12 @@ html,
 }
 
 .footer {
-  --ifm-footer-background-color: #ffffff;
+  --ifm-footer-background-color: transparent;
   --ifm-footer-color: var(--site-ink);
   --ifm-footer-title-color: var(--site-ink);
   --ifm-footer-link-color: var(--site-ink);
+
+  border-top: 1px solid var(--ifm-color-emphasis-300);
 }
 
 h1,
