@@ -6,13 +6,9 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {usePluginData} from '@docusaurus/useGlobalData';
 import Heading from '@theme/Heading';
 import Layout from '@theme/Layout';
+import PostCard from '@site/src/components/PostCard';
 import type {HomepageData} from '@site/src/plugins/homepage';
 import styles from './index.module.css';
-
-const dateFormat = new Intl.DateTimeFormat('id-ID', {
-  dateStyle: 'long',
-  timeZone: 'Asia/Jakarta',
-});
 
 // Letters that stay on screen: they start out as "KomPetitif.Id" and then move to
 // their place in the full name.
@@ -118,7 +114,6 @@ function Hero() {
 }
 
 function Posts({posts}: HomepageData) {
-  const cover = useBaseUrl('/img/archipelago.svg');
   return (
     <section className="section">
       <div className={styles.sectionHeader}>
@@ -132,27 +127,8 @@ function Posts({posts}: HomepageData) {
         </p>
       </div>
       <div className={styles.posts}>
-        {posts.map((post) => (
-          <article key={post.permalink} className={styles.post}>
-            <div className={styles.cover}>
-              <span
-                className={styles.coverMap}
-                style={{backgroundImage: `url(${cover})`}}
-              />
-              {post.tags[0] && <span>{post.tags[0]}</span>}
-            </div>
-            <Heading as="h3">
-              <Link to={post.permalink}>{post.title}</Link>
-            </Heading>
-            <p>{post.description}</p>
-            <footer>
-              <time dateTime={post.date}>
-                {dateFormat.format(new Date(post.date))}
-              </time>
-              {' · '}
-              {post.authors.join(', ')}
-            </footer>
-          </article>
+        {posts.map((post, i) => (
+          <PostCard key={post.permalink} post={post} index={i} />
         ))}
       </div>
     </section>

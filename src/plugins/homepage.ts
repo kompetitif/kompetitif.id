@@ -1,17 +1,11 @@
 import type {Plugin} from '@docusaurus/types';
 import type {BlogContent} from '@docusaurus/plugin-content-blog';
+import type {Post} from '../components/PostCard';
 
 const LATEST_POSTS = 3;
 
 export type HomepageData = {
-  posts: {
-    title: string;
-    permalink: string;
-    date: string;
-    description: string;
-    authors: string[];
-    tags: string[];
-  }[];
+  posts: Post[];
 };
 
 // Exposes the latest blog posts to the homepage.
