@@ -6,6 +6,7 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {usePluginData} from '@docusaurus/useGlobalData';
 import Heading from '@theme/Heading';
 import Layout from '@theme/Layout';
+import Communities from '@site/src/components/Communities';
 import PostCard from '@site/src/components/PostCard';
 import type {HomepageData} from '@site/src/plugins/homepage';
 import styles from './index.module.css';
@@ -142,6 +143,7 @@ export default function Home(): ReactNode {
     <Layout description={siteConfig.tagline}>
       <Hero />
       <main>
+        <Communities />
         <Posts posts={posts} />
       </main>
     </Layout>
