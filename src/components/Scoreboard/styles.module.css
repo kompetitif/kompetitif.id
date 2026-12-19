@@ -1,4 +1,10 @@
+/* Wider than the page content if needed, so that all problems fit without
+   scrolling. Stays centered, and scrolls only on small screens. */
 .wrapper {
+  --width: max(100%, min(62rem, 100vw - 3rem));
+
+  width: var(--width);
+  margin-left: calc((100% - var(--width)) / 2);
   overflow-x: auto;
   margin-bottom: var(--ifm-spacing-vertical);
 }
