@@ -11,6 +11,7 @@
 .steps li {
   margin: 0;
   padding: 1.25rem;
+  border: 1px solid var(--site-border);
   border-radius: var(--site-radius);
   background: linear-gradient(180deg, #dfecff, #f5f9ff);
   counter-increment: step;
