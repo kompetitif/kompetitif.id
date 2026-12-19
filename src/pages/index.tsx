@@ -99,7 +99,7 @@ function Hero() {
         <Title />
         <div className={styles.heroAside}>
           <p>
-            Memajukan pemrograman kompetitif di Indonesia, lewat liga dan
+            Mendukung pemrograman kompetitif di Indonesia, lewat liga dan
             komunitas.
           </p>
           <div className="actions">
