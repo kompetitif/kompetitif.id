@@ -1,3 +1,13 @@
+.breadcrumbs {
+  margin-bottom: 0.5rem;
+  color: var(--site-muted);
+  font-weight: 600;
+}
+
+.breadcrumbs a {
+  color: inherit;
+}
+
 .info {
   margin: 1rem 0;
   font-size: 0.9rem;
