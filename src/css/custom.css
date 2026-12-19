@@ -43,6 +43,13 @@ html,
   text-decoration: underline;
 }
 
+/* Like the homepage title. */
+.navbar__title {
+  font-family: 'JetBrains Mono Variable', monospace;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
 .navbar__link {
   border-radius: var(--ifm-global-radius);
 }
