@@ -74,6 +74,7 @@ h3 {
 /* A 1200 x 630 image below the title of a page. The top and bottom are cropped,
    to keep it short. */
 .page-cover {
+  border: 2px solid var(--site-muted);
   display: block;
   width: 100%;
   height: auto;
