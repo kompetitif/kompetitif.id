@@ -5,7 +5,7 @@
 /* Hero */
 
 .hero {
-  border: 2px solid var(--site-border);
+  border: 1px solid var(--site-border);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -195,7 +195,7 @@
 }
 
 .cover {
-  border: 2px solid var(--site-border);
+  border: 1px solid var(--site-border);
   position: relative;
   display: flex;
   align-items: end;
