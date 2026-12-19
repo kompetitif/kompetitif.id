@@ -86,6 +86,15 @@ h3 {
   object-position: 50% 80%;
 }
 
+/* A photo in the content of a page. */
+.page-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 2rem;
+  border-radius: var(--site-radius);
+}
+
 /* Wraps a long Markdown table. The header stays visible while scrolling. */
 .scrollable-table {
   width: fit-content;
