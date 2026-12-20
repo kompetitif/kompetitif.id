@@ -7,6 +7,7 @@ import type {DocusaurusContext} from '@docusaurus/types';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import type {ThemeConfig} from '@docusaurus/theme-common';
 import Layout from '@theme-original/Layout';
+import {startRendering} from '@site/src/client/Translate';
 import products, {type Product} from '@site/src/data/products';
 import useProduct from '@site/src/hooks/useProduct';
 
@@ -71,6 +72,7 @@ function productContext(
 export default function LayoutWrapper(
   props: ComponentProps<typeof Layout>,
 ): ReactNode {
+  startRendering();
   const context = useDocusaurusContext();
   const product = useProduct();
   const value = useMemo(

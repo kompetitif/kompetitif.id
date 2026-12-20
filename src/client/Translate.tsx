@@ -14,7 +14,19 @@ function getMessage(
   return translations[(id ?? message)!] ?? message ?? id!;
 }
 
+// Some labels are translated while the modules are loading, when React does not allow
+// reading a context yet.
+let isRendering = false;
+
+// Called by src/theme/Layout when it renders.
+export function startRendering(): void {
+  isRendering = true;
+}
+
 function readTranslations(): Record<string, string> {
+  if (!isRendering) {
+    return defaultTranslations;
+  }
   try {
     return use(Context).codeTranslations;
   } catch {
