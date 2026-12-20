@@ -2,6 +2,9 @@
 
 /build
 
+# Checkouts of the product repositories
+/products/
+
 .docusaurus
 .cache-loader
 

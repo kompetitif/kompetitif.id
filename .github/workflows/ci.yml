@@ -18,6 +18,20 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Check out Judgels docs
+        uses: actions/checkout@v7
+        with:
+          repository: ia-toki/judgels
+          path: products/judgels
+          sparse-checkout: web
+
+      - name: Check out TCFrame docs
+        uses: actions/checkout@v7
+        with:
+          repository: ia-toki/tcframe
+          path: products/tcframe
+          sparse-checkout: web
+
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc

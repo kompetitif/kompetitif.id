@@ -1,0 +1,26 @@
+/* The API pages of the TCFrame docs have code in their headings. */
+.plugin-id-tcframe {
+  h2 > code {
+    font-size: 18px;
+  }
+
+  h3 > code {
+    font-size: 16px;
+  }
+
+  .table-of-contents code {
+    font-size: 12px;
+  }
+
+  :is(h2, h3, h4):has(code) + div > div > pre {
+    margin-top: -15px;
+  }
+
+  li > p:has(strong) {
+    margin-bottom: 0;
+  }
+
+  li > p:has(strong) + p {
+    margin-top: 6px;
+  }
+}

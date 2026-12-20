@@ -1,0 +1,15 @@
+.site {
+  display: flex;
+  flex-shrink: 0;
+}
+
+/* The same size as on the rest of the site. */
+.site img {
+  height: 2rem;
+}
+
+.separator {
+  margin: 0 0.6rem;
+  color: var(--ifm-color-emphasis-500);
+  font-size: 1.25rem;
+}
