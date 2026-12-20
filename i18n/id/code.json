@@ -16,5 +16,14 @@
   },
   "theme.blog.sidebar.navAriaLabel": {
     "message": "Navigasi tulisan terbaru"
+  },
+  "theme.common.editThisPage": {
+    "message": "Edit this page"
+  },
+  "theme.docs.paginator.next": {
+    "message": "Next"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "Previous"
   }
 }

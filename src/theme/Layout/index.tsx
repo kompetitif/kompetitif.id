@@ -15,24 +15,10 @@ function productContext(
   product: Product,
 ): DocusaurusContext {
   const {id, name, logo, docs, github} = product;
-  const {siteConfig, i18n} = context;
+  const {siteConfig} = context;
   const themeConfig = siteConfig.themeConfig as ThemeConfig;
   return {
     ...context,
-    // Without translations, the interface text is in English.
-    codeTranslations: {},
-    i18n: {
-      ...i18n,
-      currentLocale: 'en',
-      localeConfigs: {
-        ...i18n.localeConfigs,
-        en: {
-          ...i18n.localeConfigs[i18n.currentLocale],
-          label: 'English',
-          htmlLang: 'en',
-        },
-      },
-    },
     siteConfig: {
       ...siteConfig,
       title: name,
