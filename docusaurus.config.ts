@@ -29,11 +29,7 @@ const config: Config = {
     locales: ['id'],
   },
 
-  plugins: [
-    './src/plugins/homepage.ts',
-    './src/plugins/translate.ts',
-    ...productPlugins,
-  ],
+  plugins: ['./src/plugins/homepage.ts', ...productPlugins],
   clientModules: ['./src/client/scrolled.ts'],
 
   presets: [
