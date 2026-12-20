@@ -1,0 +1,42 @@
+import Link from '@docusaurus/Link';
+
+# TCFrame
+
+A C++ framework for generating test cases of competitive programming problems. It helps problem writers prepare test cases in a structured manner, and ensures that they are valid according to the constraints.
+
+<div className="actions">
+  <Link className="button button--primary button--lg" to="/tcframe/docs">Read the docs</Link>
+  <Link className="arrow-link" to="/tcframe/docs/api">API</Link>
+  <Link className="arrow-link" to="https://github.com/ia-toki/tcframe">GitHub</Link>
+</div>
+
+## Define input/output formats
+
+```cpp
+void InputFormat() {
+    LINE(N);
+    LINES(A) % SIZE(N);
+}
+
+void OutputFormat() {
+    LINE(answer);
+}
+```
+
+## Define constraints
+
+```cpp
+void Constraints() {
+    CONS(valueOf(N).isBetween(1, 1000));
+    CONS(eachElementOf(A).isBetween(1, 10));
+}
+```
+
+## Define test cases
+
+```cpp
+void TestCases() {
+    CASE(N = 1, A = {10});
+    CASE(N = 100, randomArray());
+}
+```

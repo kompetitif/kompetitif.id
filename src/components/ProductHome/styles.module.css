@@ -1,0 +1,11 @@
+.article {
+  max-width: 52rem;
+  padding: 1rem 0;
+}
+
+.logo {
+  display: block;
+  width: auto;
+  height: 6rem;
+  margin-bottom: 1.5rem;
+}

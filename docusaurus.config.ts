@@ -1,6 +1,7 @@
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import {productPlugins} from './products';
 
 const config: Config = {
   title: 'kompetitif.id',
@@ -28,7 +29,11 @@ const config: Config = {
     locales: ['id'],
   },
 
-  plugins: ['./src/plugins/homepage.ts'],
+  plugins: [
+    './src/plugins/homepage.ts',
+    './src/plugins/translate.ts',
+    ...productPlugins,
+  ],
   clientModules: ['./src/client/scrolled.ts'],
 
   presets: [
@@ -49,7 +54,7 @@ const config: Config = {
           onUntruncatedBlogPosts: 'ignore',
         },
         theme: {
-          customCss: './src/css/custom.css',
+          customCss: ['./src/css/custom.css', './src/css/tcframe.css'],
         },
       } satisfies Preset.Options,
     ],
@@ -84,6 +89,21 @@ const config: Config = {
             {to: '/liga/musim-1', label: 'Musim #1'},
           ],
         },
+        {
+          type: 'dropdown',
+          to: '/aplikasi',
+          label: 'Aplikasi',
+          position: 'left',
+          items: [
+            {
+              to: '/aplikasi',
+              label: 'Semua aplikasi',
+              activeBaseRegex: '^/aplikasi/?$',
+            },
+            {to: '/judgels', label: 'Judgels'},
+            {to: '/tcframe', label: 'TCFrame'},
+          ],
+        },
         {to: '/tentang-kami', label: 'Tentang Kami', position: 'right'},
       ],
     },
@@ -95,6 +115,7 @@ const config: Config = {
           items: [
             {label: 'Blog', to: '/blog'},
             {label: 'Liga Kompetitif Indonesia', to: '/liga'},
+            {label: 'Aplikasi', to: '/aplikasi'},
             {label: 'Tentang Kami', to: '/tentang-kami'},
           ],
         },
