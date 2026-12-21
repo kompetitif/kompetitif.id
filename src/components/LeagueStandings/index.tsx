@@ -46,9 +46,10 @@ function isCentered(stype: SheetType, col: number): boolean {
   }
 }
 
-function isTotal(stype: SheetType, col: number): boolean {
+function isTotal(sheet: Sheet, col: number): boolean {
   return (
-    (stype === 'summary' && col === 2) || (stype === 'detail' && col === 10)
+    (sheet.stype === 'summary' || sheet.stype === 'detail') &&
+    col === sheet.headers.length - 1
   );
 }
 
@@ -140,7 +141,7 @@ export default function LeagueStandings({sheets}: {sheets: Sheet[]}) {
                       key={col}
                       className={clsx(
                         isCentered(sheet.stype, col) && styles.center,
-                        isTotal(sheet.stype, col) &&
+                        isTotal(sheet, col) &&
                           Number(value) > 0 &&
                           styles.total,
                       )}>

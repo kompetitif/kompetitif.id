@@ -69,7 +69,7 @@ const contests: Contest[] = [
     fullName: 'TLX Regular Open Contest',
     organizer: 'Ikatan Alumni TOKI',
     parts: [{label: 'TROC', slug: 'troc-44'}],
-    status: 'held',
+    status: 'scored',
   },
   {
     name: 'ICPC Jakarta 2026',
