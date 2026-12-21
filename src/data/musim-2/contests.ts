@@ -61,7 +61,7 @@ const contests: Contest[] = [
     fullName: 'ICPC Asia Jakarta – Indonesia National Contest',
     organizer: 'BINUS University',
     parts: [{label: 'INC'}, {label: 'Mirror', slug: 'inc-2026-mirror'}],
-    status: 'held',
+    status: 'scored',
   },
   {
     name: 'TROC 44',
@@ -80,7 +80,7 @@ const contests: Contest[] = [
       {label: 'ICPC'},
       {label: 'Mirror', slug: 'icpc-jakarta-2026-mirror'},
     ],
-    status: 'held',
+    status: 'scored',
   },
 ];
 
