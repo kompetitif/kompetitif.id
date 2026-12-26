@@ -24,7 +24,7 @@ const HEIGHT = 336;
 const CENTER = WIDTH / 2;
 
 // The background, like --site-paper in src/css/custom.css.
-const PAPER = '#e6effb';
+const PAPER = '#e1ecfa';
 const GRID = 14;
 
 // Keys that touch another keyboard are kept this far away, so that the outlines
