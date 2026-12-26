@@ -30,8 +30,6 @@ const config: Config = {
   },
 
   plugins: productPlugins,
-  // The base styles are shared with the main site.
-  clientModules: ['../src/client/scrolled.ts'],
 
   presets: [
     [
@@ -40,6 +38,7 @@ const config: Config = {
         docs: false,
         blog: false,
         theme: {
+          // The base styles are shared with the main site.
           customCss: [
             '../src/css/custom.css',
             './src/css/navbar.css',
