@@ -3,12 +3,12 @@ import styles from './styles.module.css';
 
 function TestCase({y, n, valid}: {y: number; n: number; valid: boolean}) {
   return (
-    <g transform={`translate(340 ${y})`}>
-      <rect className={styles.device} width={172} height={48} rx={6} />
-      <text className={styles.largeCode} x={18} y={30}>
-        N = {n}
+    <g transform={`translate(304 ${y})`}>
+      <rect className={styles.device} width={204} height={44} rx={6} />
+      <text className={styles.code} x={16} y={27}>
+        {`CASE(N = ${n});`}
       </text>
-      <Verdict x={128} y={9} width={32} height={31} correct={valid} />
+      <Verdict x={166} y={8.5} width={28} height={27} correct={valid} />
     </g>
   );
 }
@@ -19,21 +19,21 @@ export default function TCFrame() {
     <svg className={styles.illustration} viewBox="0 0 560 200" aria-hidden="true">
       <path
         className={styles.cable}
-        d="M262 100C310 100 292 60 340 60M262 100C310 100 292 140 340 140"
+        d="M232 100C277 100 259 66 304 66M232 100C277 100 259 134 304 134"
       />
       <rect
         className={styles.device}
-        x={48}
-        y={68}
-        width={214}
-        height={64}
+        x={52}
+        y={72}
+        width={180}
+        height={56}
         rx={6}
       />
-      <text className={styles.largeCode} x={68} y={106}>
+      <text className={styles.code} x={70} y={105}>
         {'CONS(N <= 1000);'}
       </text>
-      <TestCase y={36} n={1000} valid />
-      <TestCase y={116} n={1001} valid={false} />
+      <TestCase y={44} n={1000} valid />
+      <TestCase y={112} n={1001} valid={false} />
     </svg>
   );
 }

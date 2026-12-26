@@ -73,8 +73,8 @@ function Tools() {
           formats and constraints.
         </Tool>
         <Tool id="judgels" illustration={<JudgelsIllustration />}>
-          A programming contest platform for IOI- and ICPC-style contests, with
-          various problem types.
+          A platform for IOI- and ICPC-style contests, with batch, interactive,
+          output-only, and functional problems.
         </Tool>
       </ul>
     </section>

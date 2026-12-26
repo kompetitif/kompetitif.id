@@ -50,9 +50,7 @@
 }
 
 .code,
-.label,
-.largeCode,
-.keyLabel {
+.label {
   fill: var(--site-ink);
   font-family: 'JetBrains Mono Variable', var(--ifm-font-family-monospace);
   font-size: 15px;
@@ -62,15 +60,6 @@
 
 .label {
   font-size: 13px;
-  font-weight: 700;
-}
-
-.largeCode {
-  font-size: 18px;
-}
-
-.keyLabel {
-  font-size: 16px;
   font-weight: 700;
 }
 
