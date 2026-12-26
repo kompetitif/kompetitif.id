@@ -5,7 +5,7 @@ export default function Judgels() {
   return (
     <ProductHome
       id="judgels"
-      description="A modern programming contest system.">
+      description="A modern programming contest platform.">
       <Content />
     </ProductHome>
   );

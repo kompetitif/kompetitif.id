@@ -5,8 +5,8 @@ import {useThemeConfig} from '@docusaurus/theme-common';
 import useCurrentProduct from '@site/src/hooks/useCurrentProduct';
 import styles from './styles.module.css';
 
-// Shows the logo and "Kompetitif Dev". In a product, the words are replaced
-// with the logo and the name of the product.
+// Shows the logo and "Kompetitif CP Tools". In a product, the words are replaced
+// with the logo, the name, and the tagline of the product.
 export default function NavbarLogo() {
   const {title, logo} = useThemeConfig().navbar;
   const {withBaseUrl} = useBaseUrlUtils();
@@ -19,12 +19,12 @@ export default function NavbarLogo() {
         <div className="navbar__logo">
           <img
             src={withBaseUrl(logo!.src)}
-            alt={product ? `${title} Dev` : ''}
+            alt={product ? `${title} CP Tools` : ''}
           />
         </div>
         {!product && (
           <b className="navbar__title">
-            {title} <span className={styles.dev}>Dev</span>
+            {title} <span className={styles.dev}>CP Tools</span>
           </b>
         )}
       </Link>
@@ -39,7 +39,10 @@ export default function NavbarLogo() {
             <div className="navbar__logo">
               <img src={withBaseUrl(product.logo)} alt="" />
             </div>
-            <b className="navbar__title">{product.name}</b>
+            <div className={styles.product}>
+              <b className="navbar__title">{product.name}</b>
+              <span className={styles.tagline}>{product.tagline}</span>
+            </div>
           </Link>
         </>
       )}

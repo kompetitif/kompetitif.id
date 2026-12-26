@@ -94,7 +94,7 @@ const config: Config = {
           type: 'dropdown',
           to: devUrl,
           target: '_self',
-          label: 'Dev',
+          label: 'CP Tools',
           position: 'left',
           items: [
             {
