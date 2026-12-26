@@ -74,7 +74,10 @@ export default function LeagueStandings({sheets}: {sheets: Sheet[]}) {
             type="button"
             role="tab"
             aria-selected={i === activeIndex}
-            className={clsx(styles.tab, i === activeIndex && styles.activeTab)}
+            className={clsx(
+              'button button--sm button--primary',
+              i !== activeIndex && 'button--outline',
+            )}
             onClick={() => setActiveIndex(i)}>
             <span className={styles.dot} style={{background: s.color}} />
             {s.label}
