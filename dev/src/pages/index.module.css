@@ -1,18 +1,36 @@
 .hero {
-  padding: clamp(3rem, 8vw, 7rem) clamp(1.25rem, 3.5vw, 3.5rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 3rem;
+  align-items: center;
+  padding: clamp(2rem, 4vw, 4rem) clamp(1.25rem, 3.5vw, 3.5rem);
   border: 1px solid var(--site-border);
   background: var(--site-paper);
 }
 
 .heroTitle {
-  max-width: 20em;
   margin-bottom: 0;
   font-family: 'JetBrains Mono Variable', var(--ifm-font-family-monospace);
-  font-size: clamp(1.9rem, 4.2vw, 3.8rem);
+  font-size: clamp(1.9rem, 3.7vw, 3.8rem);
   letter-spacing: -0.06em;
   line-height: 1.1;
   word-spacing: -0.15em;
   text-wrap: balance;
+}
+
+.heroIllustration {
+  max-width: 46rem;
+  justify-self: end;
+}
+
+@media (max-width: 996px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heroIllustration {
+    justify-self: center;
+  }
 }
 
 .tools {
@@ -25,12 +43,15 @@
 }
 
 .tool {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  position: relative;
   padding: clamp(1.5rem, 3vw, 2.5rem);
   border: 1px solid var(--ifm-color-emphasis-300);
   border-radius: var(--site-radius);
+  transition: border-color 0.2s ease;
+}
+
+.tool:hover {
+  border-color: var(--site-border);
 }
 
 .logo {
@@ -47,9 +68,15 @@
   color: inherit;
 }
 
+/* Makes the whole card clickable. */
+.tool h2 a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
 .description {
-  flex-grow: 1;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0;
 }
 
 @media (max-width: 768px) {

@@ -5,6 +5,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Heading from '@theme/Heading';
 import Layout from '@theme/Layout';
+import HeroIllustration from '@site/src/components/HeroIllustration';
 import products from '@site/src/data/products';
 import styles from './index.module.css';
 
@@ -14,14 +15,13 @@ function Hero() {
       <Heading as="h1" className={styles.heroTitle}>
         Open-source tools for competitive programming
       </Heading>
+      <HeroIllustration className={styles.heroIllustration} />
     </header>
   );
 }
 
 function Tool({id, children}: {id: string; children: ReactNode}) {
-  const {name, logo, docs, github} = products.find(
-    (product) => product.id === id,
-  )!;
+  const {name, logo} = products.find((product) => product.id === id)!;
   return (
     <li className={styles.tool}>
       <img className={styles.logo} src={useBaseUrl(logo)} alt="" />
@@ -29,14 +29,6 @@ function Tool({id, children}: {id: string; children: ReactNode}) {
         <Link to={`/${id}`}>{name}</Link>
       </Heading>
       <p className={styles.description}>{children}</p>
-      <div className="actions">
-        <Link className="arrow-link" to={docs}>
-          Documentation
-        </Link>
-        <Link className="arrow-link" to={github}>
-          GitHub
-        </Link>
-      </div>
     </li>
   );
 }

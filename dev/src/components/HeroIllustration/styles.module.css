@@ -1,0 +1,97 @@
+/* The colors are the same as in scripts/keyboard.mjs. */
+
+.illustration {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.device,
+.metal {
+  fill: #fff;
+  stroke: var(--site-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.metal {
+  fill: #d5dbe3;
+}
+
+.line {
+  fill: none;
+  stroke: var(--site-ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.cable {
+  fill: none;
+  stroke: var(--site-ink);
+  stroke-width: 2.6;
+}
+
+.keySide {
+  fill: #d6dce5;
+  stroke: #d6dce5;
+}
+
+.keyTop {
+  fill: #fff;
+}
+
+.red .keySide {
+  fill: #9c130e;
+  stroke: #9c130e;
+}
+
+.red .keyTop {
+  fill: #e2342c;
+}
+
+.code,
+.label {
+  fill: var(--site-ink);
+  font-family: 'JetBrains Mono Variable', var(--ifm-font-family-monospace);
+  font-size: 15px;
+  font-variant-ligatures: none;
+  white-space: pre;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.name {
+  fill: #d6dce5;
+}
+
+.check {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The problems are solved one by one. */
+.solved {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: solve 0.3s cubic-bezier(0.3, 0, 0.3, 1.6)
+    calc(0.6s + var(--order) * 0.25s) backwards;
+}
+
+@keyframes solve {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solved {
+    animation: none;
+  }
+}
