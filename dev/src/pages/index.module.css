@@ -9,7 +9,8 @@
 }
 
 .heroTitle {
-  margin-bottom: 0;
+  /* Offsets the space on the left of the letters, to align with the text below. */
+  margin: 0 0 0 -0.03em;
   font-family: 'JetBrains Mono Variable', var(--ifm-font-family-monospace);
   font-size: clamp(1.9rem, 3.7vw, 3.8rem);
   letter-spacing: -0.06em;
@@ -23,6 +24,10 @@
   margin: 1.5rem 0 0;
   font-size: 1.2rem;
   font-weight: 500;
+}
+
+.heroActions {
+  margin-top: 2rem;
 }
 
 .heroIllustration {
@@ -40,7 +45,7 @@
   }
 }
 
-.toolsTitle {
+.sectionTitle {
   margin-bottom: 2.5rem;
 }
 
@@ -55,43 +60,109 @@
 
 .tool {
   position: relative;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
+  overflow: hidden;
   border: 1px solid var(--ifm-color-emphasis-300);
   border-radius: var(--site-radius);
   transition: border-color 0.2s ease;
 }
 
-.tool:hover {
+.tool:is(:hover, :focus-within) {
   border-color: var(--site-border);
+}
+
+.cover {
+  border-bottom: 1px solid;
+  border-color: inherit;
+  background: var(--site-paper);
+}
+
+.toolContent {
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.toolName {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  font-size: 1.6rem;
+}
+
+.toolName a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Makes the whole card clickable. */
+.toolName a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.toolName::after {
+  opacity: 0;
+  content: '→';
+  transform: translateX(-6px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.tool:is(:hover, :focus-within) .toolName::after {
+  opacity: 1;
+  transform: none;
 }
 
 .logo {
   width: auto;
-  height: 5rem;
-  margin-bottom: 1.25rem;
-}
-
-.tool h3 {
-  font-size: 1.6rem;
-}
-
-.tool h3 a {
-  color: inherit;
-}
-
-/* Makes the whole card clickable. */
-.tool h3 a::after {
-  position: absolute;
-  inset: 0;
-  content: '';
+  height: 2.5rem;
 }
 
 .description {
   margin-bottom: 0;
 }
 
+.usedBy {
+  padding-top: 0;
+}
+
+.usedBy h2 {
+  margin-bottom: 1.5rem;
+}
+
+.users {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ifm-color-emphasis-300);
+  list-style: none;
+}
+
+.users li {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.5rem;
+  align-items: baseline;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+}
+
+.userName {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.userName a {
+  color: inherit;
+}
+
+.userDescription {
+  color: var(--site-muted);
+}
+
 @media (max-width: 768px) {
-  .tools {
+  .tools,
+  .users li {
     grid-template-columns: minmax(0, 1fr);
   }
 }

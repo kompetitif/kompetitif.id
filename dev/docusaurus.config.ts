@@ -4,8 +4,8 @@ import type * as Preset from '@docusaurus/preset-classic';
 import {productPlugins} from './products';
 
 const config: Config = {
-  title: 'Kompetitif CP Tools',
-  tagline: 'Open-source toolkit for running programming contests',
+  title: 'Kompetitif Toolkit',
+  tagline: 'Open-source tools for running programming contests',
   // The favicon is set in src/theme/Root, because it depends on the product.
 
   url: 'https://dev.kompetitif.id',
@@ -41,6 +41,7 @@ const config: Config = {
           // The base styles are shared with the main site.
           customCss: [
             '../src/css/custom.css',
+            './src/css/footer.css',
             './src/css/navbar.css',
             './src/css/tcframe.css',
           ],
@@ -50,6 +51,8 @@ const config: Config = {
   ],
 
   themeConfig: {
+    // A 1200 x 630 screenshot of the homepage hero.
+    image: 'img/preview.png',
     colorMode: {
       defaultMode: 'light',
       disableSwitch: true,

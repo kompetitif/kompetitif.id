@@ -50,7 +50,9 @@
 }
 
 .code,
-.label {
+.label,
+.largeCode,
+.keyLabel {
   fill: var(--site-ink);
   font-family: 'JetBrains Mono Variable', var(--ifm-font-family-monospace);
   font-size: 15px;
@@ -63,11 +65,21 @@
   font-weight: 700;
 }
 
+.largeCode {
+  font-size: 18px;
+}
+
+.keyLabel {
+  font-size: 16px;
+  font-weight: 700;
+}
+
 .name {
   fill: #d6dce5;
 }
 
-.check {
+.tick,
+.cross {
   fill: none;
   stroke: #fff;
   stroke-width: 3;
@@ -75,15 +87,19 @@
   stroke-linejoin: round;
 }
 
-/* The problems are solved one by one. */
-.solved {
+.tick {
+  stroke: var(--site-ink);
+}
+
+/* The submissions come in one by one. */
+.submission {
   transform-box: fill-box;
   transform-origin: center;
-  animation: solve 0.3s cubic-bezier(0.3, 0, 0.3, 1.6)
+  animation: submit 0.3s cubic-bezier(0.3, 0, 0.3, 1.6)
     calc(0.6s + var(--order) * 0.25s) backwards;
 }
 
-@keyframes solve {
+@keyframes submit {
   from {
     opacity: 0;
     transform: scale(0.6);
@@ -91,7 +107,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .solved {
+  .submission {
     animation: none;
   }
 }

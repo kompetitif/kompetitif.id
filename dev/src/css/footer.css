@@ -1,0 +1,10 @@
+/* Aligns the footer with the sections of the homepage. */
+.footer {
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.footer > .container {
+  max-width: 1320px;
+  padding: 0 clamp(1.25rem, 3vw, 2.5rem);
+}

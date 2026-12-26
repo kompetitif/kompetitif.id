@@ -1,12 +1,12 @@
 import type {CSSProperties} from 'react';
 import clsx from 'clsx';
+import Key, {KEY} from './Key';
+import Verdict from './Verdict';
 import styles from './styles.module.css';
 
 // The path of a problem through the tools: a TCFrame spec generates test cases,
 // which go to a contest on Judgels. In the style of the illustrations of the
 // main site (scripts/keyboard.mjs).
-
-const KEY = 17;
 
 const CODE = [
   'void Constraints() {',
@@ -21,13 +21,22 @@ const CODE = [
 
 const PROBLEMS = ['A', 'B', 'C', 'D'];
 
-// Contestants from first to last: the width of the name, and for each problem,
-// when it was solved, as a position in the order of the animation.
-const STANDINGS: {name: number; solved: (number | null)[]}[] = [
-  {name: 62, solved: [0, 3, 5, 9]},
-  {name: 46, solved: [1, 4, null, 8]},
-  {name: 70, solved: [2, null, 7, null]},
-  {name: 54, solved: [6, null, null, null]},
+type Submission = {
+  correct: boolean;
+  // The position in the order of the animation.
+  order: number;
+};
+
+const accepted = (order: number): Submission => ({correct: true, order});
+const wrong = (order: number): Submission => ({correct: false, order});
+
+// Contestants from first to last: the width of the name, and the last submission
+// for each problem.
+const STANDINGS: {name: number; submissions: (Submission | null)[]}[] = [
+  {name: 62, submissions: [accepted(0), accepted(3), accepted(5), accepted(11)]},
+  {name: 46, submissions: [accepted(1), accepted(4), wrong(7), accepted(10)]},
+  {name: 70, submissions: [accepted(2), wrong(6), accepted(9), null]},
+  {name: 54, submissions: [accepted(8), wrong(12), null, null]},
 ];
 
 // The rows of the keyboard, as key widths. They all add up to 11.
@@ -38,37 +47,6 @@ const KEYBOARD = [
   [1.5, 1.5, 5, 1.5, 1.5],
 ];
 const ENTER = {row: 2, column: 8};
-
-type KeyProps = {
-  x: number;
-  y: number;
-  width?: number;
-  height?: number;
-  red?: boolean;
-};
-
-function Key({x, y, width = KEY, height = KEY, red}: KeyProps) {
-  return (
-    <g className={clsx(red && styles.red)}>
-      <rect
-        className={styles.keySide}
-        x={x + 0.7}
-        y={y + 0.7}
-        width={width - 1.4}
-        height={height - 1.4}
-        rx={1.5}
-      />
-      <rect
-        className={styles.keyTop}
-        x={x + 2.3}
-        y={y + 1.5}
-        width={width - 4.6}
-        height={height - 5.2}
-        rx={1.1}
-      />
-    </g>
-  );
-}
 
 function Editor() {
   return (
@@ -133,7 +111,7 @@ function Scoreboard() {
         </text>
       ))}
       <path className={styles.line} d="M14 37H292" />
-      {STANDINGS.map(({name, solved}, i) => (
+      {STANDINGS.map(({name, submissions}, i) => (
         <g key={i}>
           <text className={styles.label} x={18} y={row(i) + 20}>
             {i + 1}
@@ -146,22 +124,21 @@ function Scoreboard() {
             height={8}
             rx={2}
           />
-          {solved.map((order, j) => (
-            <g key={j}>
-              <Key x={column(j)} y={row(i)} width={30} height={29} />
-              {order !== null && (
-                <g
-                  className={styles.solved}
-                  style={{'--order': order} as CSSProperties}>
-                  <Key x={column(j)} y={row(i)} width={30} height={29} red />
-                  <path
-                    className={styles.check}
-                    d={`M${column(j) + 9.5} ${row(i) + 13.5}l4 4l7.5 -8`}
-                  />
-                </g>
-              )}
-            </g>
-          ))}
+          {submissions.map((submission, j) => {
+            const key = {x: column(j), y: row(i), width: 30, height: 29};
+            return (
+              <g key={j}>
+                <Key {...key} />
+                {submission && (
+                  <g
+                    className={styles.submission}
+                    style={{'--order': submission.order} as CSSProperties}>
+                    <Verdict {...key} correct={submission.correct} />
+                  </g>
+                )}
+              </g>
+            );
+          })}
         </g>
       ))}
     </g>
@@ -194,7 +171,7 @@ function Keyboard() {
   );
 }
 
-export default function HeroIllustration({className}: {className?: string}) {
+export default function Hero({className}: {className?: string}) {
   return (
     <svg
       className={clsx(styles.illustration, className)}

@@ -93,7 +93,7 @@ const config: Config = {
           type: 'dropdown',
           to: devUrl,
           target: '_self',
-          label: 'CP Tools',
+          label: 'Toolkit',
           position: 'left',
           items: [
             {
@@ -119,7 +119,7 @@ const config: Config = {
           items: [
             {label: 'Blog', to: '/blog'},
             {label: 'Liga Kompetitif Indonesia', to: '/liga'},
-            {label: 'CP Tools', to: devUrl, target: '_self'},
+            {label: 'Toolkit', to: devUrl, target: '_self'},
             {label: 'Tentang Kami', to: '/tentang-kami'},
           ],
         },
