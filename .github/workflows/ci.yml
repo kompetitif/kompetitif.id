@@ -43,7 +43,7 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run build
-      - run: npm run build:toolkit
+      - run: npm run build:dev
 
       - uses: actions/upload-artifact@v7
         with:
@@ -53,8 +53,8 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: toolkit
-          path: toolkit/build
+          name: dev
+          path: dev/build
           include-hidden-files: true
 
   deploy:
@@ -70,8 +70,8 @@ jobs:
 
       - uses: actions/download-artifact@v8
         with:
-          name: toolkit
-          path: toolkit/build
+          name: dev
+          path: dev/build
 
       - name: Install SSH key
         uses: shimataro/ssh-key-action@v2
@@ -84,4 +84,4 @@ jobs:
           HOST: ${{ vars.HOST }}
         run: |
           rsync -avzh build/ "root@${HOST}:/var/www/html/kompetitif" --delete
-          rsync -avzh toolkit/build/ "root@${HOST}:/var/www/html/kompetitif-toolkit" --delete
+          rsync -avzh dev/build/ "root@${HOST}:/var/www/html/kompetitif-dev" --delete

@@ -4,11 +4,11 @@ import type * as Preset from '@docusaurus/preset-classic';
 import {productPlugins} from './products';
 
 const config: Config = {
-  title: 'kompetitif.id toolkit',
+  title: 'Kompetitif Dev',
   tagline: 'Open-source toolkit for running programming contests',
   favicon: 'img/favicon.svg',
 
-  url: 'https://toolkit.kompetitif.id',
+  url: 'https://dev.kompetitif.id',
   baseUrl: '/',
 
   future: {
@@ -65,7 +65,7 @@ const config: Config = {
       items: [
         {
           type: 'dropdown',
-          label: 'Toolkit',
+          label: 'Tools',
           position: 'right',
           items: [
             {to: '/judgels', label: 'Judgels'},

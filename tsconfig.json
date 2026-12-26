@@ -5,5 +5,5 @@
     "ignoreDeprecations": "6.0",
     "strict": true
   },
-  "exclude": [".docusaurus", "build", "products", "toolkit"]
+  "exclude": [".docusaurus", "build", "products", "dev"]
 }
