@@ -4,7 +4,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 import {productPlugins} from './products';
 
 const config: Config = {
-  title: 'Kompetitif Dev',
+  title: 'Kompetitif CP Tools',
   tagline: 'Open-source toolkit for running programming contests',
   // The favicon is set in src/theme/Root, because it depends on the product.
 

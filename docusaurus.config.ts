@@ -119,7 +119,7 @@ const config: Config = {
           items: [
             {label: 'Blog', to: '/blog'},
             {label: 'Liga Kompetitif Indonesia', to: '/liga'},
-            {label: 'Dev', to: devUrl, target: '_self'},
+            {label: 'CP Tools', to: devUrl, target: '_self'},
             {label: 'Tentang Kami', to: '/tentang-kami'},
           ],
         },
