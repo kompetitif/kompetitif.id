@@ -11,13 +11,7 @@
   justify-content: space-between;
   padding: clamp(1rem, 2vw, 2rem) clamp(1.25rem, 3.5vw, 3.5rem)
     clamp(1.5rem, 3vw, 3rem);
-  background: linear-gradient(
-    180deg,
-    #9ec5fd 0%,
-    #bdd8fe 35%,
-    #dfecff 68%,
-    #f5f9ff 100%
-  );
+  background: var(--site-paper);
 }
 
 .map {

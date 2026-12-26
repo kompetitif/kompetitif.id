@@ -16,7 +16,7 @@
   padding: 1.25rem;
   border: 1px solid var(--site-border);
   border-radius: var(--site-radius);
-  background: linear-gradient(180deg, #dfecff, #f5f9ff);
+  background: var(--site-paper);
 }
 
 .winners li:nth-child(n + 4) {

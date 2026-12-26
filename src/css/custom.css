@@ -7,6 +7,14 @@
   --site-border: #51473d;
   --site-red: #d6201a;
   --site-radius: 6px;
+
+  /* Graph paper. Also in scripts/generate-liga-cover.mjs. */
+  --site-paper:
+    linear-gradient(rgb(32 27 21 / 5%) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgb(32 27 21 / 5%) 1px, transparent 1px) 0 0 / 24px
+      24px,
+    #e6effb;
+
   --ifm-global-radius: 4px;
 
   --ifm-font-family-base:

@@ -8,8 +8,8 @@ export const KEY_TOP = '#fff';
 export const RED_TOP = '#e2342c';
 export const RED_SIDE = '#9c130e';
 export const METAL = '#d5dbe3';
-const CASE = '#f4f7fc';
-const KEY_SIDE = '#a9bddb';
+const CASE = '#fff';
+const KEY_SIDE = '#d6dce5';
 
 const r1 = (value) => Math.round(value * 10) / 10;
 
