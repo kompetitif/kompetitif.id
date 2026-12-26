@@ -2,11 +2,11 @@ import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
-// A separate site, in the dev directory. Locally, it is run by `npm run start:dev`.
-const devUrl =
+// A separate site, in the toolkit directory. Locally, it is run by `npm run start:toolkit`.
+const toolkitUrl =
   process.env.NODE_ENV === 'development'
     ? 'http://localhost:3002'
-    : 'https://dev.kompetitif.id';
+    : 'https://toolkit.kompetitif.id';
 
 const config: Config = {
   title: 'kompetitif.id',
@@ -91,18 +91,18 @@ const config: Config = {
         },
         {
           type: 'dropdown',
-          to: devUrl,
+          to: toolkitUrl,
           target: '_self',
           label: 'Toolkit',
           position: 'left',
           items: [
             {
-              to: `${devUrl}/tcframe`,
+              to: `${toolkitUrl}/tcframe`,
               target: '_self',
               label: 'TCFrame',
             },
             {
-              to: `${devUrl}/judgels`,
+              to: `${toolkitUrl}/judgels`,
               target: '_self',
               label: 'Judgels',
             },
@@ -119,7 +119,7 @@ const config: Config = {
           items: [
             {label: 'Blog', to: '/blog'},
             {label: 'Liga Kompetitif Indonesia', to: '/liga'},
-            {label: 'Toolkit', to: devUrl, target: '_self'},
+            {label: 'Toolkit', to: toolkitUrl, target: '_self'},
             {label: 'Tentang Kami', to: '/tentang-kami'},
           ],
         },

@@ -4,12 +4,12 @@
   "private": true,
   "scripts": {
     "start": "docusaurus start --port 3001",
-    "start:dev": "docusaurus start dev --port 3002",
+    "start:toolkit": "docusaurus start toolkit --port 3002",
     "build": "docusaurus build",
-    "build:dev": "docusaurus build dev",
+    "build:toolkit": "docusaurus build toolkit",
     "serve": "docusaurus serve",
     "clear": "docusaurus clear",
-    "typecheck": "tsc && tsc -p dev",
+    "typecheck": "tsc && tsc -p toolkit",
     "generate-archipelago": "node scripts/generate-archipelago.mjs",
     "generate-liga-cover": "node scripts/generate-liga-cover.mjs"
   },

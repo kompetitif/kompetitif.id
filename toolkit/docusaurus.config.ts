@@ -8,7 +8,7 @@ const config: Config = {
   tagline: 'Open-source tools for running programming contests',
   // The favicon is set in src/theme/Root, because it depends on the product.
 
-  url: 'https://dev.kompetitif.id',
+  url: 'https://toolkit.kompetitif.id',
   baseUrl: '/',
 
   future: {
