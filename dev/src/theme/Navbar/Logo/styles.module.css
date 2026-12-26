@@ -27,8 +27,7 @@
 }
 
 /* A space in the monospace font is as wide as a letter. */
-.dev {
-  font-weight: 400;
+.title {
   word-spacing: -0.25em;
 }
 

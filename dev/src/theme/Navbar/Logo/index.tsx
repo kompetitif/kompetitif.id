@@ -23,9 +23,7 @@ export default function NavbarLogo() {
           />
         </div>
         {!product && (
-          <b className="navbar__title">
-            {title} <span className={styles.dev}>Toolkit</span>
-          </b>
+          <b className={clsx('navbar__title', styles.title)}>{title} Toolkit</b>
         )}
       </Link>
       {product && (
