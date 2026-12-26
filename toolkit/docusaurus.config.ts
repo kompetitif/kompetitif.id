@@ -87,6 +87,7 @@ const config: Config = {
           ],
         },
       ],
+      copyright: 'Brought to you by <a class="footer__link-item" href="https://kompetitif.id">kompetitif.id</a>',
     },
     prism: {
       theme: prismThemes.github,

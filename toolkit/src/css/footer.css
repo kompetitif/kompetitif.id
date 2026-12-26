@@ -8,3 +8,9 @@
   max-width: 1320px;
   padding: 0 clamp(1.25rem, 3vw, 2.5rem);
 }
+
+/* The link in the "Brought to you by" line. */
+.footer__copyright a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

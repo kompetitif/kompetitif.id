@@ -99,11 +99,11 @@ const USERS: {name: string; description: string; url: string}[] = [
   },
 ];
 
-function UsedBy() {
+function TrustedBy() {
   return (
-    <section className={clsx('section', styles.usedBy)}>
+    <section className={clsx('section', styles.trustedBy)}>
       <Heading as="h2" className={clsx('section-title', styles.sectionTitle)}>
-        Used by
+        Trusted by
       </Heading>
       <ul className={styles.users}>
         {USERS.map(({name, description, url}) => (
@@ -131,7 +131,7 @@ export default function Home(): ReactNode {
       <Hero />
       <main>
         <Tools />
-        <UsedBy />
+        <TrustedBy />
       </main>
     </Layout>
   );
