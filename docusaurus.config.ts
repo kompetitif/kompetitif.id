@@ -2,8 +2,11 @@ import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
-// A separate site, in the dev directory.
-const devUrl = 'https://dev.kompetitif.id';
+// A separate site, in the dev directory. Locally, it is run by `npm run start:dev`.
+const devUrl =
+  process.env.NODE_ENV === 'development'
+    ? 'http://localhost:3002'
+    : 'https://dev.kompetitif.id';
 
 const config: Config = {
   title: 'kompetitif.id',
