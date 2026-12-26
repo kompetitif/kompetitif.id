@@ -6,19 +6,18 @@ export type Product = {
   github: string;
 };
 
-// Products have their own section of the site, in English.
 const products: Product[] = [
   {
     id: 'judgels',
     name: 'Judgels',
-    logo: '/img/aplikasi/judgels.png',
+    logo: '/img/judgels.png',
     docs: '/judgels/docs/introduction',
     github: 'https://github.com/ia-toki/judgels',
   },
   {
     id: 'tcframe',
     name: 'TCFrame',
-    logo: '/img/aplikasi/tcframe.png',
+    logo: '/img/tcframe.png',
     docs: '/tcframe/docs',
     github: 'https://github.com/ia-toki/tcframe',
   },

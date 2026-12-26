@@ -1,7 +1,9 @@
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
-import {productPlugins} from './products';
+
+// A separate site, in the toolkit directory.
+const toolkitUrl = 'https://toolkit.kompetitif.id';
 
 const config: Config = {
   title: 'kompetitif.id',
@@ -29,7 +31,7 @@ const config: Config = {
     locales: ['id'],
   },
 
-  plugins: ['./src/plugins/homepage.ts', ...productPlugins],
+  plugins: ['./src/plugins/homepage.ts'],
   clientModules: ['./src/client/scrolled.ts'],
 
   presets: [
@@ -50,7 +52,7 @@ const config: Config = {
           onUntruncatedBlogPosts: 'ignore',
         },
         theme: {
-          customCss: ['./src/css/custom.css', './src/css/tcframe.css'],
+          customCss: './src/css/custom.css',
         },
       } satisfies Preset.Options,
     ],
@@ -87,17 +89,21 @@ const config: Config = {
         },
         {
           type: 'dropdown',
-          to: '/aplikasi',
-          label: 'Aplikasi',
+          to: toolkitUrl,
+          target: '_self',
+          label: 'Toolkit',
           position: 'left',
           items: [
             {
-              to: '/aplikasi',
-              label: 'Semua aplikasi',
-              activeBaseRegex: '^/aplikasi/?$',
+              to: `${toolkitUrl}/judgels`,
+              target: '_self',
+              label: 'Judgels',
             },
-            {to: '/judgels', label: 'Judgels'},
-            {to: '/tcframe', label: 'TCFrame'},
+            {
+              to: `${toolkitUrl}/tcframe`,
+              target: '_self',
+              label: 'TCFrame',
+            },
           ],
         },
         {to: '/tentang-kami', label: 'Tentang Kami', position: 'right'},
@@ -111,7 +117,7 @@ const config: Config = {
           items: [
             {label: 'Blog', to: '/blog'},
             {label: 'Liga Kompetitif Indonesia', to: '/liga'},
-            {label: 'Aplikasi', to: '/aplikasi'},
+            {label: 'Toolkit', to: toolkitUrl, target: '_self'},
             {label: 'Tentang Kami', to: '/tentang-kami'},
           ],
         },

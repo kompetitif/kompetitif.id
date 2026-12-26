@@ -1,6 +1,7 @@
 /node_modules
 
 /build
+/toolkit/build
 
 # Checkouts of the product repositories
 /products/

@@ -1,0 +1,101 @@
+import {themes as prismThemes} from 'prism-react-renderer';
+import type {Config} from '@docusaurus/types';
+import type * as Preset from '@docusaurus/preset-classic';
+import {productPlugins} from './products';
+
+const config: Config = {
+  title: 'kompetitif.id toolkit',
+  tagline: 'Open-source toolkit for running programming contests',
+  favicon: 'img/favicon.svg',
+
+  url: 'https://toolkit.kompetitif.id',
+  baseUrl: '/',
+
+  future: {
+    v4: true,
+    faster: true,
+  },
+
+  onBrokenLinks: 'throw',
+  onBrokenAnchors: 'throw',
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: 'throw',
+    },
+  },
+
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en'],
+  },
+
+  plugins: productPlugins,
+  // The base styles are shared with the main site.
+  clientModules: ['../src/client/scrolled.ts'],
+
+  presets: [
+    [
+      'classic',
+      {
+        docs: false,
+        blog: false,
+        theme: {
+          customCss: ['../src/css/custom.css', './src/css/tcframe.css'],
+        },
+      } satisfies Preset.Options,
+    ],
+  ],
+
+  themeConfig: {
+    colorMode: {
+      defaultMode: 'light',
+      disableSwitch: true,
+      respectPrefersColorScheme: false,
+    },
+    navbar: {
+      title: 'toolkit',
+      logo: {
+        alt: 'kompetitif.id',
+        src: 'img/logo.svg',
+      },
+      items: [
+        {to: '/judgels', label: 'Judgels', position: 'left'},
+        {to: '/tcframe', label: 'TCFrame', position: 'left'},
+        {
+          href: 'https://github.com/ia-toki',
+          label: 'GitHub',
+          position: 'right',
+        },
+      ],
+    },
+    footer: {
+      style: 'light',
+      links: [
+        {
+          title: 'Judgels',
+          items: [
+            {label: 'Documentation', to: '/judgels/docs/introduction'},
+            {label: 'GitHub', href: 'https://github.com/ia-toki/judgels'},
+          ],
+        },
+        {
+          title: 'TCFrame',
+          items: [
+            {label: 'Documentation', to: '/tcframe/docs'},
+            {label: 'GitHub', href: 'https://github.com/ia-toki/tcframe'},
+          ],
+        },
+        {
+          title: 'Community',
+          items: [{label: 'kompetitif.id', href: 'https://kompetitif.id'}],
+        },
+      ],
+    },
+    prism: {
+      theme: prismThemes.github,
+      additionalLanguages: ['bash', 'cpp', 'yaml'],
+    },
+  } satisfies Preset.ThemeConfig,
+};
+
+export default config;

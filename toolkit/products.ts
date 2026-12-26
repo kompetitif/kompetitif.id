@@ -3,15 +3,15 @@ import type {PluginConfig} from '@docusaurus/types';
 import type {Options} from '@docusaurus/plugin-content-docs';
 
 // The docs of each product live in its own repository, which CI checks out into
-// products/. Set the variables to read them from another checkout.
+// products/ at the root of the repository. Set the variables to read them from another checkout.
 export const productDirs = {
   judgels: path.resolve(
     __dirname,
-    process.env.JUDGELS_DIR ?? 'products/judgels',
+    process.env.JUDGELS_DIR ?? '../products/judgels',
   ),
   tcframe: path.resolve(
     __dirname,
-    process.env.TCFRAME_DIR ?? 'products/tcframe',
+    process.env.TCFRAME_DIR ?? '../products/tcframe',
   ),
 };
 

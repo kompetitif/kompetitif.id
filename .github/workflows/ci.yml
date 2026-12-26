@@ -7,6 +7,9 @@ on:
   pull_request:
     branches:
       - main
+  schedule:
+    # Every night, to pick up changes to the docs of the products.
+    - cron: "0 18 * * *"
   workflow_dispatch:
 
 permissions:
@@ -40,11 +43,18 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run build
+      - run: npm run build:toolkit
 
       - uses: actions/upload-artifact@v7
         with:
           name: site
           path: build
+          include-hidden-files: true
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: toolkit
+          path: toolkit/build
           include-hidden-files: true
 
   deploy:
@@ -58,6 +68,11 @@ jobs:
           name: site
           path: build
 
+      - uses: actions/download-artifact@v8
+        with:
+          name: toolkit
+          path: toolkit/build
+
       - name: Install SSH key
         uses: shimataro/ssh-key-action@v2
         with:
@@ -67,4 +82,6 @@ jobs:
       - name: Rsync
         env:
           HOST: ${{ vars.HOST }}
-        run: rsync -avzh build/ "root@${HOST}:/var/www/html/kompetitif" --delete
+        run: |
+          rsync -avzh build/ "root@${HOST}:/var/www/html/kompetitif" --delete
+          rsync -avzh toolkit/build/ "root@${HOST}:/var/www/html/kompetitif-toolkit" --delete
