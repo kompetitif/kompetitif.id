@@ -12,9 +12,15 @@ import styles from './index.module.css';
 function Hero() {
   return (
     <header className={clsx('panel', styles.hero)}>
-      <Heading as="h1" className={styles.heroTitle}>
-        Open-source tools for competitive programming
-      </Heading>
+      <div>
+        <Heading as="h1" className={styles.heroTitle}>
+          Open-source tools for competitive programming
+        </Heading>
+        <p className={styles.heroText}>
+          Write your test cases in C++, upload them to the grader, and run the
+          contest.
+        </p>
+      </div>
       <HeroIllustration className={styles.heroIllustration} />
     </header>
   );
@@ -25,7 +31,7 @@ function Tool({id, children}: {id: string; children: ReactNode}) {
   return (
     <li className={styles.tool}>
       <img className={styles.logo} src={useBaseUrl(logo)} alt="" />
-      <Heading as="h2">
+      <Heading as="h3">
         <Link to={`/${id}`}>{name}</Link>
       </Heading>
       <p className={styles.description}>{children}</p>
@@ -36,16 +42,17 @@ function Tool({id, children}: {id: string; children: ReactNode}) {
 function Tools() {
   return (
     <section className="section">
+      <Heading as="h2" className={clsx('section-title', styles.toolsTitle)}>
+        The tools
+      </Heading>
       <ul className={styles.tools}>
-        <Tool id="judgels">
-          A contest system for IOI- and ICPC-style contests, with batch,
-          interactive, output-only, and functional problems. Deploy it with Docker
-          and Ansible.
-        </Tool>
         <Tool id="tcframe">
-          A C++ framework for generating test cases. Describe the input format,
-          constraints, and test cases in code, and TCFrame checks that every case
-          is valid.
+          A C++ framework for generating test cases, with declarative input/output
+          formats and constraints.
+        </Tool>
+        <Tool id="judgels">
+          A programming contest platform for IOI- and ICPC-style contests, with
+          batch, interactive, output-only, and functional problems.
         </Tool>
       </ul>
     </section>

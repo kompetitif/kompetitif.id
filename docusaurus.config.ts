@@ -97,14 +97,14 @@ const config: Config = {
           position: 'left',
           items: [
             {
-              to: `${devUrl}/judgels`,
-              target: '_self',
-              label: 'Judgels',
-            },
-            {
               to: `${devUrl}/tcframe`,
               target: '_self',
               label: 'TCFrame',
+            },
+            {
+              to: `${devUrl}/judgels`,
+              target: '_self',
+              label: 'Judgels',
             },
           ],
         },

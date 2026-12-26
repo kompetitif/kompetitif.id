@@ -67,8 +67,8 @@ const config: Config = {
           label: 'Tools',
           position: 'right',
           items: [
-            {to: '/judgels', label: 'Judgels'},
             {to: '/tcframe', label: 'TCFrame'},
+            {to: '/judgels', label: 'Judgels'},
           ],
         },
       ],
@@ -77,22 +77,11 @@ const config: Config = {
       style: 'light',
       links: [
         {
-          title: 'Judgels',
+          title: 'Tools',
           items: [
-            {label: 'Documentation', to: '/judgels/docs/introduction'},
-            {label: 'GitHub', href: 'https://github.com/ia-toki/judgels'},
+            {label: 'TCFrame', to: '/tcframe'},
+            {label: 'Judgels', to: '/judgels'},
           ],
-        },
-        {
-          title: 'TCFrame',
-          items: [
-            {label: 'Documentation', to: '/tcframe/docs'},
-            {label: 'GitHub', href: 'https://github.com/ia-toki/tcframe'},
-          ],
-        },
-        {
-          title: 'Community',
-          items: [{label: 'kompetitif.id', href: 'https://kompetitif.id'}],
         },
       ],
     },

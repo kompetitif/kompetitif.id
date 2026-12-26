@@ -18,6 +18,13 @@
   text-wrap: balance;
 }
 
+.heroText {
+  max-width: 30rem;
+  margin: 1.5rem 0 0;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
 .heroIllustration {
   max-width: 46rem;
   justify-self: end;
@@ -31,6 +38,10 @@
   .heroIllustration {
     justify-self: center;
   }
+}
+
+.toolsTitle {
+  margin-bottom: 2.5rem;
 }
 
 .tools {
@@ -60,16 +71,16 @@
   margin-bottom: 1.25rem;
 }
 
-.tool h2 {
+.tool h3 {
   font-size: 1.6rem;
 }
 
-.tool h2 a {
+.tool h3 a {
   color: inherit;
 }
 
 /* Makes the whole card clickable. */
-.tool h2 a::after {
+.tool h3 a::after {
   position: absolute;
   inset: 0;
   content: '';

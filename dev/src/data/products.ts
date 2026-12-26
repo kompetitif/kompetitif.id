@@ -8,18 +8,18 @@ export type Product = {
 
 const products: Product[] = [
   {
-    id: 'judgels',
-    name: 'Judgels',
-    tagline: 'Programming contest platform',
-    logo: '/img/judgels.svg',
-    favicon: '/img/judgels-favicon.svg',
-  },
-  {
     id: 'tcframe',
     name: 'TCFrame',
     tagline: 'Test case generation framework',
     logo: '/img/tcframe.svg',
     favicon: '/img/tcframe-favicon.svg',
+  },
+  {
+    id: 'judgels',
+    name: 'Judgels',
+    tagline: 'Programming contest platform',
+    logo: '/img/judgels.svg',
+    favicon: '/img/judgels-favicon.svg',
   },
 ];
 
