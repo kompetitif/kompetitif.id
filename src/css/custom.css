@@ -37,15 +37,6 @@
   --ifm-color-primary-lightest: #4a4a4a;
 }
 
-/* A faint paint wash: generated noise, as a repeating tile. On html, because body
-   is only as tall as the window. The sticky navbar hides the content below it, so
-   it needs its own. */
-html,
-.navbar {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='1000'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011' numOctaves='6' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .45 0 0 0 0 .5 .11 0 0 0 -.036'/%3E%3C/filter%3E%3Crect width='1000' height='1000' filter='url(%23a)'/%3E%3C/svg%3E");
-  background-size: 1000px 1000px;
-}
-
 .markdown a:not(.hash-link),
 .mdx-page article a:not(.hash-link, .button) {
   text-decoration: underline;
