@@ -100,8 +100,8 @@ function Hero() {
         <Title />
         <div className={styles.heroAside}>
           <p>
-            Mendukung pemrograman kompetitif di Indonesia, lewat liga,
-            komunitas, dan toolkit.
+            Mendukung pemrograman kompetitif di Indonesia, lewat liga dan
+            komunitas.
           </p>
           <div className="actions">
             <Link className="button button--primary button--lg" to="/liga">

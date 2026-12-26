@@ -1,0 +1,24 @@
+/* Leaves space for the close button of the mobile menu. */
+@media (max-width: 359px) {
+  .brand :global(.navbar__title) {
+    font-size: 1rem;
+  }
+}
+
+.brand {
+  flex: none;
+}
+
+/* The product comes right after the logo. */
+.icon {
+  margin-right: 0.25rem;
+}
+
+.brand .productLogo {
+  display: flex;
+  height: 1.5rem;
+}
+
+.toolkit {
+  font-weight: 400;
+}

@@ -65,7 +65,7 @@ const config: Config = {
       respectPrefersColorScheme: false,
     },
     navbar: {
-      title: 'kompetitif.id',
+      title: 'Kompetitif',
       logo: {
         alt: 'kompetitif.id',
         src: 'img/logo.svg',

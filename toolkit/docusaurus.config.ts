@@ -40,7 +40,11 @@ const config: Config = {
         docs: false,
         blog: false,
         theme: {
-          customCss: ['../src/css/custom.css', './src/css/tcframe.css'],
+          customCss: [
+            '../src/css/custom.css',
+            './src/css/navbar.css',
+            './src/css/tcframe.css',
+          ],
         },
       } satisfies Preset.Options,
     ],
@@ -53,18 +57,20 @@ const config: Config = {
       respectPrefersColorScheme: false,
     },
     navbar: {
-      title: 'toolkit',
+      title: 'Kompetitif',
       logo: {
         alt: 'kompetitif.id',
         src: 'img/logo.svg',
       },
       items: [
-        {to: '/judgels', label: 'Judgels', position: 'left'},
-        {to: '/tcframe', label: 'TCFrame', position: 'left'},
         {
-          href: 'https://github.com/ia-toki',
-          label: 'GitHub',
+          type: 'dropdown',
+          label: 'Toolkit',
           position: 'right',
+          items: [
+            {to: '/judgels', label: 'Judgels'},
+            {to: '/tcframe', label: 'TCFrame'},
+          ],
         },
       ],
     },

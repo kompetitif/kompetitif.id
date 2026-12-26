@@ -1,0 +1,4 @@
+/* The logo already shows the current product, so the dropdown is not highlighted. */
+.dropdown:has(.dropdown__link--active) > .navbar__link {
+  font-weight: var(--ifm-font-weight-semibold);
+}
