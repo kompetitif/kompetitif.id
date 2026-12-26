@@ -6,7 +6,7 @@ import {productPlugins} from './products';
 const config: Config = {
   title: 'Kompetitif Dev',
   tagline: 'Open-source toolkit for running programming contests',
-  favicon: 'img/favicon.svg',
+  // The favicon is set in src/theme/Root, because it depends on the product.
 
   url: 'https://dev.kompetitif.id',
   baseUrl: '/',

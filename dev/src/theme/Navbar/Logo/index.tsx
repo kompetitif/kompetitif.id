@@ -1,9 +1,8 @@
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
-import {useLocation} from '@docusaurus/router';
 import {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
 import {useThemeConfig} from '@docusaurus/theme-common';
-import products from '@site/src/data/products';
+import useCurrentProduct from '@site/src/hooks/useCurrentProduct';
 import styles from './styles.module.css';
 
 // Shows the logo and "Kompetitif Dev". In a product, the words are replaced
@@ -11,8 +10,7 @@ import styles from './styles.module.css';
 export default function NavbarLogo() {
   const {title, logo} = useThemeConfig().navbar;
   const {withBaseUrl} = useBaseUrlUtils();
-  const {pathname} = useLocation();
-  const product = products.find(({id}) => pathname.split('/')[1] === id);
+  const product = useCurrentProduct();
   return (
     <>
       <Link
@@ -31,14 +29,19 @@ export default function NavbarLogo() {
         )}
       </Link>
       {product && (
-        <Link
-          to={`/${product.id}`}
-          className={clsx('navbar__brand', styles.brand)}>
-          <div className={clsx('navbar__logo', styles.productLogo)}>
-            <img src={withBaseUrl(product.logo)} alt="" />
-          </div>
-          <b className="navbar__title">{product.name}</b>
-        </Link>
+        <>
+          <span className={styles.separator} aria-hidden="true">
+            /
+          </span>
+          <Link
+            to={`/${product.id}`}
+            className={clsx('navbar__brand', styles.brand)}>
+            <div className="navbar__logo">
+              <img src={withBaseUrl(product.logo)} alt="" />
+            </div>
+            <b className="navbar__title">{product.name}</b>
+          </Link>
+        </>
       )}
     </>
   );

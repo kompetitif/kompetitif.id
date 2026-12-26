@@ -11,12 +11,19 @@
 
 /* The product comes right after the logo. */
 .icon {
-  margin-right: 0.25rem;
+  margin-right: 0;
 }
 
-.brand .productLogo {
-  display: flex;
-  height: 1.5rem;
+.icon :global(.navbar__logo) {
+  margin-right: 0;
+}
+
+.separator {
+  margin: 0 0.5rem;
+  color: var(--ifm-color-emphasis-500);
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 1;
 }
 
 .dev {
